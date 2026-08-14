@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <title>B1 · 示意列表</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="board.css">
+</head>
+<body>
+  <!--
+    assumptions: B 是约 10s 补镜。窗口不是 dsh chrome，也不是 Koishi 控制台截图。
+    示意条必须在，且比标题栏更抢眼。
+  -->
+  <div class="stage">
+    <p class="kicker">方向 B · 约 10s 补镜</p>
+    <h1 class="display" style="font-size:72px; top:7.8%;">装上</h1>
+
+    <div class="window">
+      <div class="titlebar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <div class="wtitle">示意 · 插件列表</div>
+      </div>
+      <div class="warn">不是 dsh 已验证 / 示意</div>
+      <div class="rows">
+        <article class="row">
+          <div class="id">A</div>
+          <div class="svc">发消息</div>
+          <div class="bind">provider · 对外供给</div>
+          <div class="pill on">Active</div>
+        </article>
+        <article class="row">
+          <div class="id">B</div>
+          <div class="svc">指令处理</div>
+          <div class="bind">发消息 ← A</div>
+          <div class="pill on">Active</div>
+        </article>
+      </div>
+    </div>
+
+    <footer class="board-meta">
+      <div class="swatches" aria-hidden="true">
+        <span class="swatch paper"></span>
+        <span class="swatch ink"></span>
+        <span class="swatch accent"></span>
+      </div>
+      <p class="temper">气质：工具演示。参照 Linear / Stripe 的克制列表，不是产品皮肤。</p>
+      <div class="case">
+        <img src="assets/koishi-logo.png" alt="">
+        <span>论文案例 Koishi · 不是 dsh</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

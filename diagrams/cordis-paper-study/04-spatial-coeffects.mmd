@@ -1,0 +1,24 @@
+%% 视图 d：空间轴 — coeffect / 依赖 / isolation
+%% 来源: §3.2, Definition 22–31, Theorem 63
+flowchart TB
+  spec["specification d subseteq K"]
+  sat["satisfaction: sigma models d"]
+  notify["notify_d: activating / deactivating / neutral"]
+
+  spec --> sat
+  sat --> notify
+
+  notify -->|"activating"| begin["L-Begin: 仅当依赖已提供"]
+  notify -->|"deactivating"| leave["L-Leave: 停止 provide, 仍可读 committed view"]
+  leave --> wait["guard: not relied_n"]
+  wait --> unload["L-Unload: 真正撤回 binding"]
+
+  subgraph resolve [解析]
+    getset["get / set 在 Sigma 上"]
+    iso["isolate: 同一 key 在不同 realm 解析不同值"]
+    inter["intercept: 访问时合并 metadata, 不改 binding"]
+    getset --> iso
+    getset --> inter
+  end
+
+  sat --> resolve

@@ -1,0 +1,5 @@
+# Generated film / VO stay local. See CONVERSATION.md §7.3.
+*.mp4
+*.webm
+*.mp3
+.record-tmp/

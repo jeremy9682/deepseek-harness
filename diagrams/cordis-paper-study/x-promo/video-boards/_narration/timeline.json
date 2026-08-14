@@ -1,0 +1,366 @@
+{
+  "title": "两根轴 · 装上记下怎么拆",
+  "voice": "vidu:Chinese (Mandarin)_Gentleman",
+  "speed": 0.95,
+  "gap": 0.55,
+  "totalDuration": 142.846,
+  "voiceover": "voiceover.mp3",
+  "note": "Vidu neural TTS，音色 Chinese (Mandarin)_Gentleman。按 yunchou 短句 + OpenMontage 气口 + 花叔 scene gap 实测时长。鉴权变量 VIDU_TOKEN；豆包仍缺 DOUBAO_TTS_API_KEY / DOUBAO_APP_ID+DOUBAO_ACCESS_KEY。",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 18.095469,
+      "duration": 18.095469,
+      "audio": "audio/hook.mp3",
+      "text": "最难的不是装上。 难的是卸掉。换成新的，系统还要对。 一篇预印本，把这件事拆成两根轴。 你改过的环境，怎么拆干净。别人还在用你时，能不能真拆。不是无限进化。",
+      "chunks": [
+        {
+          "text": "最难的不是装上。",
+          "start": 0.0,
+          "end": 1.930183,
+          "absoluteStart": 0.0,
+          "absoluteEnd": 1.930183,
+          "words": []
+        },
+        {
+          "text": "难的是卸掉。换成新的，系统还要对。 一篇预印本，把这件事拆成两根轴。",
+          "start": 1.930183,
+          "end": 9.89219,
+          "absoluteStart": 1.930183,
+          "absoluteEnd": 9.89219,
+          "words": []
+        },
+        {
+          "text": "你改过的环境，怎么拆干净。别人还在用你时，能不能真拆。不是无限进化。",
+          "start": 9.89219,
+          "end": 18.095469,
+          "absoluteStart": 9.89219,
+          "absoluteEnd": 18.095469,
+          "words": []
+        }
+      ],
+      "cues": [
+        {
+          "id": "hook",
+          "offset": 1.930183,
+          "absoluteTime": 1.930183
+        },
+        {
+          "id": "axes",
+          "offset": 9.89219,
+          "absoluteTime": 9.89219
+        }
+      ],
+      "taskId": "3422222405316991"
+    },
+    {
+      "id": "four-words",
+      "start": 18.645469,
+      "end": 36.652563,
+      "duration": 18.007094,
+      "audio": "audio/four-words.mp3",
+      "text": "四个词。 component，是定义。 fiber，是装上的那一次。 effect 必须交 inverse。也就是怎么拆。 coeffect 只声明依赖。插件不互相 import。只跟 context 说话。",
+      "chunks": [
+        {
+          "text": "四个词。",
+          "start": 0.0,
+          "end": 0.766259,
+          "absoluteStart": 18.645469,
+          "absoluteEnd": 19.411728,
+          "words": []
+        },
+        {
+          "text": "component，是定义。",
+          "start": 0.766259,
+          "end": 3.448167,
+          "absoluteStart": 19.411728,
+          "absoluteEnd": 22.093636,
+          "words": []
+        },
+        {
+          "text": "fiber，是装上的那一次。",
+          "start": 3.448167,
+          "end": 6.130075,
+          "absoluteStart": 22.093636,
+          "absoluteEnd": 24.775544,
+          "words": []
+        },
+        {
+          "text": "effect 必须交 inverse。也就是怎么拆。",
+          "start": 6.130075,
+          "end": 10.72763,
+          "absoluteStart": 24.775544,
+          "absoluteEnd": 29.373099,
+          "words": []
+        },
+        {
+          "text": "coeffect 只声明依赖。插件不互相 import。只跟 context 说话。",
+          "start": 10.72763,
+          "end": 18.007094,
+          "absoluteStart": 29.373099,
+          "absoluteEnd": 36.652563,
+          "words": []
+        }
+      ],
+      "cues": [
+        {
+          "id": "component",
+          "offset": 0.766259,
+          "absoluteTime": 19.411728
+        },
+        {
+          "id": "fiber",
+          "offset": 3.448167,
+          "absoluteTime": 22.093636
+        },
+        {
+          "id": "effect",
+          "offset": 6.130075,
+          "absoluteTime": 24.775544
+        },
+        {
+          "id": "coeffect",
+          "offset": 10.72763,
+          "absoluteTime": 29.373099
+        }
+      ],
+      "taskId": "3422222508048756"
+    },
+    {
+      "id": "example",
+      "start": 37.202563,
+      "end": 49.996782,
+      "duration": 12.794219,
+      "audio": "audio/example.mp3",
+      "text": "贯穿例子。 插件 A，提供「发消息」。 插件 B，依赖它。 用户后来要卸 A。框架不能立刻拆干净。B 还指着它。",
+      "chunks": [
+        {
+          "text": "贯穿例子。",
+          "start": 0.0,
+          "end": 1.305533,
+          "absoluteStart": 37.202563,
+          "absoluteEnd": 38.508096,
+          "words": []
+        },
+        {
+          "text": "插件 A，提供「发消息」。",
+          "start": 1.305533,
+          "end": 4.438811,
+          "absoluteStart": 38.508096,
+          "absoluteEnd": 41.641374,
+          "words": []
+        },
+        {
+          "text": "插件 B，依赖它。 用户后来要卸 A。框架不能立刻拆干净。B 还指着它。",
+          "start": 4.438811,
+          "end": 12.794219,
+          "absoluteStart": 41.641374,
+          "absoluteEnd": 49.996782,
+          "words": []
+        }
+      ],
+      "cues": [
+        {
+          "id": "plugin-a",
+          "offset": 1.305533,
+          "absoluteTime": 38.508096
+        },
+        {
+          "id": "plugin-b",
+          "offset": 4.438811,
+          "absoluteTime": 41.641374
+        }
+      ],
+      "taskId": "3422222610276754"
+    },
+    {
+      "id": "lifo",
+      "start": 50.546782,
+      "end": 74.630782,
+      "duration": 24.084,
+      "audio": "audio/lifo.mp3",
+      "text": "时间轴。装上时，记下怎么拆。 A 每做一件事，就交一张 inverse。连续登记服务、挂监听、改配置。后记下的，叠在上面。 卸的时候不猜。只按反序跑。后记先拆。运行时不验 inverse。写错了，拆就会拆错。",
+      "chunks": [
+        {
+          "text": "时间轴。装上时，记下怎么拆。",
+          "start": 0.0,
+          "end": 3.405818,
+          "absoluteStart": 50.546782,
+          "absoluteEnd": 53.9526,
+          "words": []
+        },
+        {
+          "text": "A 每做一件事，就交一张 inverse。连续登记服务、挂监听、改配置。后记下的，叠在上面。",
+          "start": 3.405818,
+          "end": 14.109818,
+          "absoluteStart": 53.9526,
+          "absoluteEnd": 64.6566,
+          "words": []
+        },
+        {
+          "text": "卸的时候不猜。只按反序跑。后记先拆。运行时不验 inverse。写错了，拆就会拆错。",
+          "start": 14.109818,
+          "end": 24.084,
+          "absoluteStart": 64.6566,
+          "absoluteEnd": 74.630782,
+          "words": []
+        }
+      ],
+      "cues": [
+        {
+          "id": "stack",
+          "offset": 3.405818,
+          "absoluteTime": 53.9526
+        },
+        {
+          "id": "pop",
+          "offset": 14.109818,
+          "absoluteTime": 64.6566
+        }
+      ],
+      "taskId": "3422222711789917"
+    },
+    {
+      "id": "lleave",
+      "start": 75.180782,
+      "end": 101.532782,
+      "duration": 26.352,
+      "audio": "audio/lleave.mp3",
+      "text": "空间轴。别人还在用你，就不能真拆。 A 先停供。新来的人，看不到它。 它还在。只是变灰。不是消失。 B 仍指着 A。等没有人还依赖它，才真拆。换供给者，B 仍会离开，再重装。对着谁跑，不是服务在不在。",
+      "chunks": [
+        {
+          "text": "空间轴。别人还在用你，就不能真拆。",
+          "start": 0.0,
+          "end": 4.817032,
+          "absoluteStart": 75.180782,
+          "absoluteEnd": 79.997814,
+          "words": []
+        },
+        {
+          "text": "A 先停供。新来的人，看不到它。",
+          "start": 4.817032,
+          "end": 9.067355,
+          "absoluteStart": 79.997814,
+          "absoluteEnd": 84.248137,
+          "words": []
+        },
+        {
+          "text": "它还在。只是变灰。不是消失。",
+          "start": 9.067355,
+          "end": 13.034323,
+          "absoluteStart": 84.248137,
+          "absoluteEnd": 88.215105,
+          "words": []
+        },
+        {
+          "text": "B 仍指着 A。等没有人还依赖它，才真拆。换供给者，B 仍会离开，再重装。对着谁跑，不是服务在不在。",
+          "start": 13.034323,
+          "end": 26.352,
+          "absoluteStart": 88.215105,
+          "absoluteEnd": 101.532782,
+          "words": []
+        }
+      ],
+      "cues": [
+        {
+          "id": "leave",
+          "offset": 4.817032,
+          "absoluteTime": 79.997814
+        },
+        {
+          "id": "still-there",
+          "offset": 9.067355,
+          "absoluteTime": 84.248137
+        },
+        {
+          "id": "pin",
+          "offset": 13.034323,
+          "absoluteTime": 88.215105
+        }
+      ],
+      "taskId": "3422222817971783"
+    },
+    {
+      "id": "limits",
+      "start": 102.082782,
+      "end": 124.690782,
+      "duration": 22.608,
+      "audio": "audio/limits.mp3",
+      "text": "定理是在挡坏事。不是另一套理论。没人提供时，不会启动。无环，才能卸完。 独立性是假设。不是定理送的。保证的是状态。不是已经发出去的消息。论文案例是 Koishi。不是 dsh。不要把可装可卸，卖成自进化。",
+      "chunks": [
+        {
+          "text": "定理是在挡坏事。不是另一套理论。没人提供时，不会启动。无环，才能卸完。",
+          "start": 0.0,
+          "end": 7.992727,
+          "absoluteStart": 102.082782,
+          "absoluteEnd": 110.075509,
+          "words": []
+        },
+        {
+          "text": "独立性是假设。不是定理送的。保证的是状态。不是已经发出去的消息。论文案例是 Koishi。不是 dsh。不要把可装可卸，卖成自进化。",
+          "start": 7.992727,
+          "end": 22.608,
+          "absoluteStart": 110.075509,
+          "absoluteEnd": 124.690782,
+          "words": []
+        }
+      ],
+      "cues": [
+        {
+          "id": "honest",
+          "offset": 7.992727,
+          "absoluteTime": 110.075509
+        }
+      ],
+      "taskId": "3422222915313976"
+    },
+    {
+      "id": "ui-demo",
+      "start": 125.240782,
+      "end": 138.754813,
+      "duration": 13.514031,
+      "audio": "audio/ui-demo.mp3",
+      "text": "看一眼示意。 这不是 dsh 已验证。 卸 A。行还在。只是已停供。B 仍写着：发消息，来自 A。",
+      "chunks": [
+        {
+          "text": "看一眼示意。",
+          "start": 0.0,
+          "end": 1.930576,
+          "absoluteStart": 125.240782,
+          "absoluteEnd": 127.171358,
+          "words": []
+        },
+        {
+          "text": "这不是 dsh 已验证。",
+          "start": 1.930576,
+          "end": 5.148202,
+          "absoluteStart": 127.171358,
+          "absoluteEnd": 130.388984,
+          "words": []
+        },
+        {
+          "text": "卸 A。行还在。只是已停供。B 仍写着：发消息，来自 A。",
+          "start": 5.148202,
+          "end": 13.514031,
+          "absoluteStart": 130.388984,
+          "absoluteEnd": 138.754813,
+          "words": []
+        }
+      ],
+      "cues": [
+        {
+          "id": "list",
+          "offset": 1.930576,
+          "absoluteTime": 127.171358
+        },
+        {
+          "id": "click",
+          "offset": 5.148202,
+          "absoluteTime": 130.388984
+        }
+      ],
+      "taskId": "3422223017518841"
+    }
+  ]
+}

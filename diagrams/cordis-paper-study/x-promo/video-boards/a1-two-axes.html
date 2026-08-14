@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <title>A1 · 两根轴</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="board.css">
+</head>
+<body>
+  <!--
+    assumptions: 方向 AB 已选定。本帧是 A 开场封面，不是成片。
+    form: 两栏并置 = 论文把装卸拆成时间轴 / 空间轴。
+    活跃元素: 大字、左栈、右 A/B。Koishi 只在底栏署名。
+  -->
+  <div class="stage">
+    <p class="kicker">方向 A · 白板两轴</p>
+    <h1 class="display">两根轴</h1>
+    <hr class="lead-rule">
+    <p class="dek">装上时记下怎么拆。有人还在用，就不能真拆。</p>
+
+    <div class="columns">
+      <section class="axis">
+        <div class="tag">Time · accumulator</div>
+        <h2>时间轴：记下怎么拆</h2>
+        <p>A 每做一件事交一张 inverse。后记下的叠在上面。</p>
+        <div class="stack">
+          <article class="inv i1">
+            <span class="idx">01 先记</span>
+            <span class="name">登记「发消息」</span>
+            <span class="note">effect</span>
+          </article>
+          <article class="inv i2">
+            <span class="idx">02</span>
+            <span class="name">挂监听</span>
+            <span class="note">effect</span>
+          </article>
+          <article class="inv i3 focal">
+            <span class="idx">03 后记</span>
+            <span class="name">改一项配置</span>
+            <span class="note">inverse 在顶</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="axis">
+        <div class="tag">Space · committed view</div>
+        <h2>空间轴：有人用就不能真拆</h2>
+        <p>B 记下服务来自 A。卸 A 不能先拆干净。</p>
+        <div class="pair">
+          <article class="plug">
+            <div class="who">PLUGIN A · fiber</div>
+            <div class="title">发消息</div>
+            <div class="meta">Active · 正在供给</div>
+          </article>
+          <div class="pin"><span class="line"></span>coeffect<span class="line"></span></div>
+          <article class="plug">
+            <div class="who">PLUGIN B · fiber</div>
+            <div class="title">调用发消息</div>
+            <div class="meta">committed view 仍指着 A</div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <footer class="board-meta">
+      <div class="swatches" aria-hidden="true">
+        <span class="swatch paper"></span>
+        <span class="swatch ink"></span>
+        <span class="swatch accent"></span>
+      </div>
+      <p class="temper">气质：纸上演算。参照：3Blue1Brown 式信息运动，不是手写滤镜。</p>
+      <div class="case">
+        <img src="assets/koishi-logo.png" alt="">
+        <span>论文案例 Koishi · 不是 dsh</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

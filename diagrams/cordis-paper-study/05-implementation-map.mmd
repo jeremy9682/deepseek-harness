@@ -1,0 +1,42 @@
+%% 视图 e：实现映射（仅论文 §5 实际写出的对应）
+%% 来源: Table 2, §5.1–5.2。plugin 在 Koishi 中是 component 的产品名。
+flowchart TB
+  subgraph theory [形式对象]
+    G["Gamma_inf"]
+    E["effect / effect_iter"]
+    S["Sigma / Sigma_iso / Sigma_inter"]
+    C["component (d,p,e)"]
+    F["fiber"]
+    acc["accumulator g"]
+    om["committed view omega"]
+  end
+
+  subgraph impl [Cordis runtime 名]
+    ctx["ctx"]
+    cfx["ctx.effect(callback)"]
+    store["ctx.get / ctx.set / isolate / intercept"]
+    use["ctx.use(component, config)"]
+    fiber["fiber"]
+    disp["fiber.dispose"]
+    comm["fiber.committed / fiber.target"]
+  end
+
+  G --> ctx
+  E --> cfx
+  S --> store
+  C --> use
+  F --> fiber
+  acc --> disp
+  om --> comm
+
+  subgraph loader [loader, 论文写到的]
+    entry["entry: id, url, isolate, intercept, config, disabled"]
+    recon["incremental reconciliation"]
+    hmr["@cordisjs/hmr: classify / detect / transactional reload"]
+    group["@cordisjs/group 与 @cordisjs/include"]
+    entry --> recon
+    recon --> hmr
+    entry --> group
+  end
+
+  use --> loader

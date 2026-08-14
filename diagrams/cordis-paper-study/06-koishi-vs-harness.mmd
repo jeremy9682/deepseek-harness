@@ -1,0 +1,23 @@
+%% 视图 f：Koishi 案例 vs agent-harness 动机（§1.2.2 / §5.3 / §8）
+%% 不要把 dsh 画成论文的下一个已完成案例。
+flowchart TB
+  subgraph claimed [论文实际主张]
+    koishi["§5.3 Koishi: 生产案例"]
+    plugins["4000+ 社区 plugin = component"]
+    server["服务端 bot: IM adapter / DB / 功能插件"]
+    console["浏览器端 console: 另一套独立 Cordis 应用"]
+    koishi --> plugins
+    koishi --> server
+    koishi --> console
+  end
+
+  subgraph motivation [动机与未来, 非已验证案例]
+    harness["§1.2.2 self-evolving agent harness"]
+    future["§8: 未来验证方向"]
+    dsh["dsh 产品: 本仓库实现, 论文未点名"]
+    harness --> future
+    future -.->|"读者可联想, 论文未声称"| dsh
+  end
+
+  claimed -->|"存在性与采用证据, 非定量对比"| note["threats: 单生态 / TS / 观察性"]
+  motivation -->|"需要的保证"| need["快速替换下的完全恢复 + 拓扑频繁变化下的依赖协调"]
