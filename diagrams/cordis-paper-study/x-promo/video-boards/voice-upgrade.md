@@ -46,4 +46,4 @@ macOS 增强音质是拼接式系统朗读，不是神经网络。再加速会�
 
 诚实字幕（「不是 dsh 已验证 / 示意」「案例 Koishi，不是 dsh」）未撤。
 
-新成片：`ab-explainer-narrated.mp4`，**144.8s**（2:25）。旧片约 97s（Tingting + atempo 1.22）。画面按新 timeline 重录，SFX 已跟 cue 重对齐。
+当时 Edge 版约 144.8s，Tingting 版约 97s。成片已删（口播质量不够）。不要把 MP4 当交付物。

@@ -1,7 +1,6 @@
 # 口播从本机开源项目抄来的管线
 
-旧成片 `ab-explainer-narrated.mp4` 仍是 Edge Xiaoxiao，未覆盖。
-新成片：`ab-explainer-v3.mp4`。
+成片已删（口播质量不够）。不要把 MP4 当交付物。下面只记当时从本机开源项目抄了哪条口播管线。
 
 ## 看过哪些本地项目
 
@@ -53,9 +52,6 @@
 
 本次实际用的是 **`VIDU_TOKEN`**（不要打印值）。豆包 `.env` 仍不存在。
 
-## 新成片
+## 当时渲过、现已删
 
-- 口播：`_narration/voiceover.mp3`（142.8s）
-- 时间轴：`_narration/timeline.json`
-- 成片：**`ab-explainer-v3.mp4`**
-- 旧片保留：`ab-explainer-narrated.mp4`（Xiaoxiao）
+口播约 142.8s（Vidu Gentleman），时间轴仍在 `_narration/timeline.json`。MP4 / VO mp3 已删，不是交付物。

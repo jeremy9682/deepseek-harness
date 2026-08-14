@@ -17,6 +17,8 @@
 
 不要发：`dsh web`、车商 workspace、Plan 030、OpenClaw 模板细节。那些不是对外稿。
 
+讲解视频：静帧、HTML 分镜、解说稿在 [video-boards/](video-boards/)。成片已删（口播质量不够），MP4 不是本包交付物。
+
 ## 怎么发
 
 **优先发 thread。** 中文技术向 X 更吃「一条一个想法」。`thread.zh.md` 已按 1/12 … 12/12 编号。第一条是钩子，不要改成标题党。

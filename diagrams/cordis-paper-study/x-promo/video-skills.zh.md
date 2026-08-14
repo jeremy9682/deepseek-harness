@@ -1,6 +1,6 @@
 # 讲解视频：本地 skill 盘点
 
-本文件只回答「本机哪些 skill 真能做讲解视频」，以及「这篇两轴稿该用哪套」。**未 commit。未渲成片。**
+本文件只回答「本机哪些 skill 真能做讲解视频」，以及「这篇两轴稿该用哪套」。成片已删（口播质量不够）；静帧与解说稿仍在。不要把 MP4 当交付物。
 
 源材料已经写完，不要另编叙事：
 
@@ -113,15 +113,14 @@
 
 ## 成片路径（2026-08-14）
 
+成片已删（口播质量不够）。不要把 MP4 当交付物。仍保留：
+
 | 产物 | 路径 |
 | --- | --- |
 | 导演稿 | [video-boards/导演稿.md](video-boards/导演稿.md) |
 | 解说稿 | [video-boards/script.md](video-boards/script.md) |
-| 预览 HTML | [video-boards/ab-explainer.html](video-boards/ab-explainer.html)（浏览器打开，点 ▶ Play） |
+| 预览 HTML | [video-boards/ab-explainer.html](video-boards/ab-explainer.html)（浏览器打开，点 ▶ Play；无口播文件） |
 | 时间轴 | [video-boards/_narration/timeline.json](video-boards/_narration/timeline.json) |
-| 占位人声 | `video-boards/_narration/voiceover.mp3`（本机 `say -v Tingting`；无豆包 key） |
-| 成片 MP4 | `video-boards/ab-explainer-narrated.mp4`（1920×1080 · 60fps 帧复制 · H.264 + AAC · 17MB） |
-| 时长 | **97.4s**（A hook→limits ≈ 87.6s，B ui-demo ≈ 8.5s，尾 hold 1.2s） |
 
 hero：inverse 三卡 + 插件 A/B 贯穿；A2 顶卡 LIFO 弹出；A3 A 变灰仍在、B 仍指 A；B 橙条「不是 dsh 已验证 / 示意」不撤。BGM `educational` 0.3s 入 / 1.5s 出。未用 Seedance。
 

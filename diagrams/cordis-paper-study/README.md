@@ -1,6 +1,6 @@
 # Cordis 论文阅读包
 
-本目录是学习笔记档案，不是产品 `docs/`。对话时间线、三轮交叉分数、宣传与成片路径见 **[CONVERSATION.md](CONVERSATION.md)**。评审文件与分数表见 **[reviews/INDEX.md](reviews/INDEX.md)**。
+本目录是学习笔记档案，不是产品 `docs/`。对话时间线、三轮交叉分数、宣传与讲解视频笔记见 **[CONVERSATION.md](CONVERSATION.md)**。评审文件与分数表见 **[reviews/INDEX.md](reviews/INDEX.md)**。
 
 论文 PDF：<https://raw.githubusercontent.com/cordiverse/paper/main/paper.pdf>（2026-08-13 草稿，88 页）。权威文本是 PDF / `/tmp/cordis-research/paper.txt`。
 
@@ -84,4 +84,4 @@
 
 全文：摘要、目录、§1–§8、相关工作、讨论、结论、参考文献地图。形式结果：Definition 1–74（论文编号）、Theorem / Lemma / Corollary 至 73。生产案例：§5.3 Koishi。未把 dsh 写成论文案例。
 
-成片 MP4 / 口播 mp3 留在本机，不进本仓。本地路径见 [CONVERSATION.md](CONVERSATION.md) §7.3。
+成片已删（口播质量不够）。静帧与解说稿仍在；不要把 MP4 当交付物。见 [CONVERSATION.md](CONVERSATION.md) §7.3。

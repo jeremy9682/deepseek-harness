@@ -1,6 +1,6 @@
 # 方向板静帧（AB）
 
-已选定 **A 主讲 + B 约 10s 补镜**。本目录只有静帧，没有成片。
+已选定 **A 主讲 + B 约 10s 补镜**。本目录交付物是静帧与解说稿。成片已删（口播质量不够），不要把 MP4 当交付物。
 
 | 帧 | HTML | PNG | 看见什么 |
 | --- | --- | --- | --- |
@@ -10,4 +10,4 @@
 | B1 | [b1-plugin-list.html](b1-plugin-list.html) | [stills/b1-plugin-list.png](stills/b1-plugin-list.png) | 示意列表，A/B 都 Active；橙条「不是 dsh 已验证 / 示意」 |
 | B2 | [b2-unload-a.html](b2-unload-a.html) | [stills/b2-unload-a.png](stills/b2-unload-a.png) | 卸 A = 停供占位，B 仍「发消息 ← A」 |
 
-选定记录：[direction-approved.md](direction-approved.md)。分镜卡：[storyboard.md](storyboard.md)。等用户说「做片」再渲。
+选定记录：[direction-approved.md](direction-approved.md)。分镜卡：[storyboard.md](storyboard.md)。解说稿：[script.md](script.md)。

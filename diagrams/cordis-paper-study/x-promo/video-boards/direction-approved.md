@@ -32,14 +32,13 @@
 
 用户原话「开渲 / 写解说稿」。本步是选定后的迭代，不重开三方向门。不走 Seedance / Remotion / HyperFrames（带解说长片走 narration 管线）。
 
+成片已删（口播质量不够）。不要把 MP4 当交付物。仍保留：
+
 | 产物 | 路径 |
 | --- | --- |
 | 导演稿 | `导演稿.md` |
 | 解说稿（配音源） | `script.md` |
-| 可播预览 | `ab-explainer.html` |
+| 可播预览 | `ab-explainer.html`（无口播文件） |
 | 实测时间轴 | `_narration/timeline.json` |
-| 占位人声 | `_narration/voiceover.mp3`（本机 say Tingting；豆包 TTS 无 key） |
-| 成片 | `ab-explainer-narrated.mp4`（25fps 录屏 → 60fps 帧复制 + educational BGM 0.3s/1.5s fade + SFX） |
-| 时长 | 97.4s（A ≈ 87.6s + B ≈ 8.5s + hold） |
 
 B 窗顶条保留「不是 dsh 已验证 / 示意」。L-Leave 变灰仍在。案例署名 Koishi，不是 dsh。

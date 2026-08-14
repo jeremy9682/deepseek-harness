@@ -20,8 +20,8 @@
 | 4. dsh vs 论文 | 对照 `vendor/` + `packages/` | [reviews/dsh-vs-paper-discussion.md](reviews/dsh-vs-paper-discussion.md) | 实现 **8**，符合度约 **6**（Sol **5.5**）。真用了 effect/fiber；不是 §1.2.2 案例。 |
 | 5. Pi / DSH → YunChou | 纠四张海报，给企业接法 | [pi-dsh-yunchou.zh.md](pi-dsh-yunchou.zh.md) + [reviews/pi-dsh-yunchou-discussion.md](reviews/pi-dsh-yunchou-discussion.md) | 正确性 **8**，可行性 **6**。不要叫 Pi 薄核；写口是车商 write-draft，不是 hop1 ActionDraft；dsh 只做 sidecar。 |
 | 6. X 宣传包 | 对外能发、且诚实 | [x-promo/](x-promo/)；DeepSeek 审核 [reviews/x-promo-deepseek.md](reviews/x-promo-deepseek.md) | 诚实度 8、可读性 7。三刀：读后分口吻、Koishi 补 v3、Theorem 73 补前提。 |
-| 7. 讲解视频 | 先选方向再成片，再换口播 | AB 方向 + 三轮 VO（Tingting → edge-tts → Vidu Gentleman v3） | 画面骨架未改。成片 MP4 留在本机，不进本 PR。 |
-| 8. 本归档 | 详细总结，并保存到本地与 GitHub | 本文件 + [reviews/INDEX.md](reviews/INDEX.md) + 专用分支 PR | 学习笔记进仓，二进制成片不进仓。 |
+| 7. 讲解视频 | 先选方向再成片，再换口播 | AB 方向 + 三轮 VO（Tingting → edge-tts → Vidu Gentleman v3） | 成片已删（口播质量不够）。静帧与解说稿仍在；MP4 不是交付物。 |
+| 8. 本归档 | 详细总结，并保存到本地与 GitHub | 本文件 + [reviews/INDEX.md](reviews/INDEX.md) + 专用分支 PR | 学习笔记进仓。成片已删，不把 MP4 当交付物。 |
 
 ---
 
@@ -215,30 +215,17 @@ OpenClaw 模板洞（`profile: "full"`、`exec.security: "full"`、`ask: "off"`�
 
 ### 7.2 口播三轮
 
-1. **Tingting + atempo。** 本机 `say -v Tingting`，再 `atempo=1.22` 压进约 97s。系统朗读再加速，句末落不下去。成片曾是 `ab-explainer-narrated.mp4`（后被 Edge 版覆盖同名）。无声中间片：`ab-explainer-25fps.mp4`、`ab-explainer-60fps.mp4`。脚本退路：[generate-local-vo.mjs](x-promo/video-boards/generate-local-vo.mjs)。说明：[x-promo/video-boards/voice-upgrade.md](x-promo/video-boards/voice-upgrade.md)。
-2. **edge-tts Xiaoxiao。** 本机无豆包 / Azure / ElevenLabs key。改走 `edge-tts` 7.2.8、`zh-CN-XiaoxiaoNeural`、语速 `-10%`、不 atempo。新时长约 144.8s。脚本：[generate-edge-vo.py](x-promo/video-boards/generate-edge-vo.py)。听感仍是助理/播音腔。
-3. **Vidu Gentleman v3。** 从本机开源项目抄管线（花叔 scene+cue、云筹短句气口、OpenMontage 试听门、shotcraft 的 BGM 让路）。实际发声：Vidu `Chinese (Mandarin)_Gentleman`，`--speed 0.95`。成片 **`ab-explainer-v3.mp4`**，口播约 142.8s。脚本：[generate-vidu-vo.py](x-promo/video-boards/generate-vidu-vo.py)。说明：[x-promo/video-boards/voice-from-oss.md](x-promo/video-boards/voice-from-oss.md)。时间轴：[x-promo/video-boards/_narration/timeline.json](x-promo/video-boards/_narration/timeline.json)。
+1. **Tingting + atempo。** 本机 `say -v Tingting`，再 `atempo=1.22` 压进约 97s。系统朗读再加速，句末落不下去。脚本退路：[generate-local-vo.mjs](x-promo/video-boards/generate-local-vo.mjs)。说明：[x-promo/video-boards/voice-upgrade.md](x-promo/video-boards/voice-upgrade.md)。
+2. **edge-tts Xiaoxiao。** 本机无豆包 / Azure / ElevenLabs key。改走 `edge-tts` 7.2.8、`zh-CN-XiaoxiaoNeural`、语速 `-10%`、不 atempo。时长约 144.8s。脚本：[generate-edge-vo.py](x-promo/video-boards/generate-edge-vo.py)。听感仍是助理/播音腔。
+3. **Vidu Gentleman v3。** 从本机开源项目抄管线（花叔 scene+cue、云筹短句气口、OpenMontage 试听门、shotcraft 的 BGM 让路）。实际发声：Vidu `Chinese (Mandarin)_Gentleman`，`--speed 0.95`。口播约 142.8s。脚本：[generate-vidu-vo.py](x-promo/video-boards/generate-vidu-vo.py)。说明：[x-promo/video-boards/voice-from-oss.md](x-promo/video-boards/voice-from-oss.md)。时间轴：[x-promo/video-boards/_narration/timeline.json](x-promo/video-boards/_narration/timeline.json)。
 
 鉴权：实际用的是本机 `VIDU_TOKEN`。**不要把 token、`.env`、key 写进本目录或 commit。** 豆包变量本机仍空。
 
-### 7.3 成片留在本机，不进本 PR
+### 7.3 成片已删，不是交付物
 
-四份 MP4 各约 21–25MB，整目录含音视频约 120MB，会撑大产品仓。本 PR **不提交** 下列二进制；本地路径如下（均相对本目录）：
+三轮口播（Tingting / Xiaoxiao / Vidu Gentleman）的 MP4、配套 VO mp3、录屏 webm 已删：口播质量不够。不要再把 `*.mp4` 当交付物。
 
-| 本地路径 | 大约体积 | 是什么 |
-| --- | --- | --- |
-| `x-promo/video-boards/ab-explainer-v3.mp4` | 25MB | 当前成片（Vidu Gentleman） |
-| `x-promo/video-boards/ab-explainer-narrated.mp4` | 24MB | Edge Xiaoxiao 版 |
-| `x-promo/video-boards/ab-explainer-25fps.mp4` | 21MB | 无声 25fps 录屏 |
-| `x-promo/video-boards/ab-explainer-60fps.mp4` | 21MB | 无声 60fps 帧复制 |
-| `x-promo/video-boards/_narration/voiceover.mp3` | （口播混音） | 当前 VO |
-| `x-promo/video-boards/_narration/audio/*.mp3` | 分段干声 | hook / four-words / lifo / lleave / limits / ui-demo / example |
-| `x-promo/video-boards/_narration/chunks/*.mp3` | 间隙 | hold-tail / scene-gap |
-| `x-promo/video-boards/_narration/vidu-raw/**/*.mp3` | Vidu 原始段 | 与 `*.txt` / `*_subtitle.json` 成对 |
-| `x-promo/video-boards/_narration-sample/` | 试听样例 | 含 mp3 + subtitle |
-| `x-promo/video-boards/.record-tmp/*.webm` | 录屏临时 | 不要提交 |
-
-文本侧仍提交：`_narration/timeline.json`、`timeline.inline.js`、`vidu-raw/*.txt`、各段 `*_subtitle.json`、`_narration-sample/prompt.txt` 与 subtitle JSON。`.gitignore` 挡住 mp4 / mp3 / webm。
+仍保留：静帧 PNG、HTML 分镜、`script.md`、导演稿、`voice-from-oss.md`、预览 HTML、timeline / subtitle JSON、Vidu 提示 txt。`.gitignore` 继续挡住若再生成的 mp4 / mp3 / webm。
 
 ---
 
@@ -279,7 +266,7 @@ OpenClaw 模板洞（`profile: "full"`、`exec.security: "full"`、`ask: "off"`�
 
 ### 8.4 宣传与视频源
 
-见 §6、§7。提交：markdown、html、css、jsx、mjs、py、tsv、小 PNG、mermaid、timeline / subtitle JSON、Vidu 提示 txt。不提交：MP4、mp3、webm、`.env`、token。
+见 §6、§7。提交：markdown、html、css、jsx、mjs、py、tsv、小 PNG、mermaid、timeline / subtitle JSON、Vidu 提示 txt。成片 MP4 / 口播 mp3 已删（口播质量不够），不是交付物。不提交：若再生成的 mp4 / mp3 / webm、`.env`、token。
 
 ---
 
