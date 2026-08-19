@@ -123,7 +123,7 @@ After a clean mount-validation, ask the user to start a session on the new prese
 
 ## Native product subagents
 
-Codex and Claude Code providers already live in the host composition. A preset chooses either product by contributing the same ordinary delegation-tool row used for spawn and fork; never move a product provider into the preset and never add a product-specific settings field.
+Codex and Claude Code providers already live in the host composition. Command Code does not: load `@deepseek-ai/dsh-subagent-command-code` with `dsh web --patch examples/acp-agent/host-patch-subagent-command-code.cordis.yml` (or the ACP overlay) before enabling its tool row. A preset chooses a product by contributing the same ordinary delegation-tool row used for spawn and fork; never move a product provider into the preset and never add a product-specific settings field.
 
 Copy these disabled templates from a shipped full preset and remove `disabled` only for the products the user requested:
 
@@ -145,9 +145,18 @@ Copy these disabled templates from a shipped full preset and remove `disabled` o
     toolName: subagent_claude_code
     enableRunInBackground: false
     maxDepth: provider-managed
+
+- id: tool-subagent-command-code
+  name: '@deepseek-ai/dsh-tool-subagent'
+  disabled: true
+  config:
+    provider: command-code
+    toolName: subagent_command_code
+    enableRunInBackground: false
+    maxDepth: provider-managed
 ```
 
-The two rows are independent. Leaving both disabled preserves the copied preset, enabling one exposes only that product tool, and enabling both exposes both. The host must provide `codex` or `claude` on `PATH`; the preset does not install, authenticate, select a model for, or probe either product.
+The product rows are independent. Leaving them disabled preserves the copied preset; enabling one exposes only that product tool. The host must provide `codex`, `claude`, or `cmd` on `PATH` for the matching product; the preset does not install, authenticate, select a model for, or probe any of them. Command Code also needs the host-plane provider plugin — shipped web/headless/API profiles do not load it.
 
 ## What not to move into a preset
 

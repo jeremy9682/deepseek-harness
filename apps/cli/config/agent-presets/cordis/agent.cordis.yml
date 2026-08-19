@@ -186,8 +186,8 @@
         backgroundMode: continuable
 
     # Product providers are host-plane singletons. Copy this preset, then
-    # remove `disabled` from either ordinary tool row to expose that product
-    # only to agents composed from the copy.
+    # remove `disabled` from a product tool row to expose that product only
+    # to agents composed from the copy. Command Code stays off until opted in.
     - id: tool-subagent-codex
       name: '@deepseek-ai/dsh-tool-subagent'
       disabled: true
@@ -203,6 +203,15 @@
       config:
         provider: claude-code
         toolName: subagent_claude_code
+        enableRunInBackground: false
+        maxDepth: provider-managed
+
+    - id: tool-subagent-command-code
+      name: '@deepseek-ai/dsh-tool-subagent'
+      disabled: true
+      config:
+        provider: command-code
+        toolName: subagent_command_code
         enableRunInBackground: false
         maxDepth: provider-managed
 
