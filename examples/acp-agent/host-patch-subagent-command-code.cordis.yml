@@ -1,0 +1,7 @@
+# Host-plane opt-in for `dsh web --patch` or `dsh --profile headless --patch`.
+# Loads the Command Code provider; starts no `cmd` until a tool call.
+# Copy a Full Agent Preset and remove `disabled` from `tool-subagent-command-code`
+# to expose `subagent_command_code`. Do not apply this patch to keep defaults.
+- insert:
+    - id: subagent-command-code
+      name: '@deepseek-ai/dsh-subagent-command-code'

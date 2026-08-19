@@ -1,0 +1,19 @@
+# Opt-in overlay: add the native Command Code product provider and its
+# foreground tool to the ACP composition. The model is told not to call it;
+# the scenario pins the assembled request schema without starting `cmd`.
+# Shipped web/headless/API profiles do not include this overlay.
+- id: base
+  name: '@deepseek-ai/cordis-plugin-include'
+  config:
+    path: ./cordis.yml
+    patches:
+      - insert:
+          - id: subagent-command-code
+            name: '@deepseek-ai/dsh-subagent-command-code'
+          - id: tool-subagent-command-code
+            name: '@deepseek-ai/dsh-tool-subagent'
+            config:
+              provider: command-code
+              toolName: subagent_command_code
+              enableRunInBackground: false
+              maxDepth: provider-managed
