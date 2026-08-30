@@ -6,6 +6,10 @@
 
 模型简称：Fable = Claude Fable 5；Sol = GPT 5.6 Sol；Kimi = Kimi K3。
 
+## 2026-08-30 增量：Frappe / ERPNext 组件装配
+
+[erp-component-harness-20260830.zh.md](erp-component-harness-20260830.zh.md) 汇总本轮最新源码复核：Cordis/DSH 可管理注册项、依赖和装配运行时；ERP 数据保留、冲销和补偿是独立生命周期；Frappe v16 新增多 App mixin，但 override、事件、权限和 Workflow 的组合语义仍需 `HookCompositionPlan`。结论是“强一致能力包 + 桥接组件 + AI 规划 + 确定性机械门”，不是任意业务热卸。
+
 ## 第 1 轮：论文-only（2026-08-13）
 
 交叉后总分三家都是 **7/10**。没有人投 8，也没有人投 6。Koishi 栏三家都是 **5**。动机诚实交叉后对齐为 **7**。

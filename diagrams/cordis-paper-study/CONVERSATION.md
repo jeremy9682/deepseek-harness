@@ -270,7 +270,15 @@ OpenClaw 模板洞（`profile: "full"`、`exec.security: "full"`、`ask: "off"`�
 
 ---
 
-## 9. 给以后的自己：不要改口的纪律
+## 9. Frappe / ERPNext 组件装配增量（2026-08-30）
+
+本轮针对“Cordis/DSH 是否能帮助解决 ERP 热插件、Hook 组合和 AI 装配”的追问，重新核对论文、Cordis、DSH、Frappe v15/v16/develop 和 ERPNext。公开技术结论归档在 [reviews/erp-component-harness-20260830.zh.md](reviews/erp-component-harness-20260830.zh.md)。
+
+新增边界：Cordis disposer 撤销的是注册项；历史数据清理、冲销和外部补偿另走生命周期。Frappe v16 虽新增多 App mixin，其他 Hook 组合语义仍未统一。因此采用 `HookCompositionPlan`、领域 registry、能力包和桥接组件；AI 生成候选计划与代码，机械门和隔离站验证，人批准敏感差异。
+
+---
+
+## 10. 给以后的自己：不要改口的纪律
 
 1. 论文案例是 Koishi（生产跑 v3，观察性采用），不是 dsh。
 2. §1.2.2 / §8 是 future validation，情态是将来时。
