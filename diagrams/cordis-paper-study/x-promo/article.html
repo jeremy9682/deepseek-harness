@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>运行时装卸插件，还要对</title>
+  <meta name="description" content="一篇 88 页预印本把进程内动态组合拆成两根轴：你改过的怎么拆干净，别人还在用你时能不能真拆。论文案例是 Koishi，不是 dsh。值得读，不是圣经。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f6f3ec;
+      --paper-2: #efeae0;
+      --ink: #2d3142;
+      --muted: #4f5d75;
+      --soft: #7a8399;
+      --rule: rgba(45, 49, 66, 0.12);
+      --rule-solid: #bfc0c0;
+      --accent: #eb6c36;
+      --accent-tint: rgba(235, 108, 54, 0.08);
+      --link: #2e5aa8;
+      --measure: 40rem;
+      --serif: "Noto Serif SC", "Songti SC", "Source Han Serif SC", serif;
+      --sans: "IBM Plex Sans", "PingFang SC", "Noto Sans SC", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #1e2028;
+        --paper-2: #2a2e3a;
+        --ink: #f5f5f5;
+        --muted: #bfc0c0;
+        --soft: #8e98ac;
+        --rule: rgba(245, 245, 245, 0.12);
+        --rule-solid: rgba(191, 192, 192, 0.25);
+        --accent: #f08a59;
+        --accent-tint: rgba(240, 138, 89, 0.10);
+        --link: #6a95d8;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-weight: 400;
+      line-height: 1.75;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: var(--link); text-underline-offset: 0.18em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+    }
+    .skip:focus {
+      left: 1rem;
+      top: 1rem;
+      background: var(--paper);
+      padding: 0.4rem 0.7rem;
+      z-index: 2;
+    }
+
+    .page {
+      width: min(var(--measure), calc(100% - 2.5rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 4rem;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin: 0 0 1rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      margin: 0 0 1rem;
+    }
+
+    .dek {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin: 0 0 1.25rem;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.1rem;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      color: var(--soft);
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 2rem;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 0.75rem;
+      margin: 0 0 1.5rem;
+    }
+    .toolbar button {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+    }
+    .toolbar button:hover { border-color: var(--ink); color: var(--ink); }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 2.6rem 0 0.9rem;
+    }
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 1.8rem 0 0.6rem;
+    }
+
+    p { margin: 0 0 1rem; }
+    p:last-child { margin-bottom: 0; }
+
+    .lead-rule {
+      border: 0;
+      border-top: 2px solid var(--accent);
+      width: 3rem;
+      margin: 0 0 1.4rem;
+    }
+
+    ul, ol { margin: 0 0 1.1rem; padding-left: 1.3rem; }
+    li { margin: 0 0 0.4rem; }
+    li::marker { color: var(--soft); }
+
+    code, .term {
+      font-family: var(--mono);
+      font-size: 0.86em;
+    }
+    .gloss {
+      font-family: var(--sans);
+      font-size: 0.86em;
+      color: var(--muted);
+    }
+
+    dl.words { margin: 0 0 1.2rem; }
+    dl.words dt {
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-top: 0.85rem;
+    }
+    dl.words dd {
+      margin: 0.15rem 0 0;
+      color: var(--muted);
+    }
+
+    ol.walk { padding-left: 1.2rem; }
+    ol.walk li { margin-bottom: 0.65rem; }
+
+    .figure {
+      margin: 1.6rem 0 1.8rem;
+      padding: 1.1rem 0 0;
+      border-top: 1px solid var(--rule);
+    }
+    .figure figcaption {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      color: var(--soft);
+      margin-top: 0.7rem;
+    }
+
+    .axes {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 0.75rem;
+    }
+    @media (max-width: 640px) {
+      .axes { grid-template-columns: 1fr; }
+    }
+    .axis {
+      background: var(--paper-2);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 0.95rem 1rem;
+    }
+    .axis.focal {
+      background: var(--accent-tint);
+      border-color: rgba(235, 108, 54, 0.35);
+    }
+    .axis .tag {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--soft);
+    }
+    .axis h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0.25rem 0 0.4rem;
+    }
+    .axis p {
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .stack {
+      margin-top: 0.85rem;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .layer {
+      display: grid;
+      grid-template-columns: 3.2rem 1fr auto;
+      gap: 0.7rem;
+      align-items: baseline;
+      padding: 0.7rem 0.9rem;
+      border-top: 1px solid var(--rule);
+    }
+    .layer:first-child { border-top: 0; }
+    .layer.focal { background: var(--accent-tint); }
+    .layer .idx {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--soft);
+    }
+    .layer .name { font-weight: 600; font-size: 0.95rem; }
+    .layer .note {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--soft);
+      text-align: right;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin: 0.6rem 0 1.2rem;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.55rem 0.5rem 0.55rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    th {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--soft);
+      font-weight: 500;
+    }
+    td:first-child {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      white-space: nowrap;
+      padding-right: 0.8rem;
+    }
+
+    .callout {
+      border-left: 2px solid var(--accent);
+      padding: 0.15rem 0 0.15rem 0.9rem;
+      margin: 1.2rem 0;
+      color: var(--muted);
+    }
+
+    .scores {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin: 1.1rem 0 1.4rem;
+    }
+    @media (max-width: 640px) {
+      .scores { grid-template-columns: 1fr; }
+    }
+    .score {
+      border-top: 1px solid var(--rule);
+      padding-top: 0.7rem;
+    }
+    .score .n {
+      font-family: var(--mono);
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+    .score .l {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      color: var(--soft);
+      margin-top: 0.35rem;
+    }
+
+    footer {
+      margin-top: 2.6rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      color: var(--soft);
+    }
+    footer p { margin: 0 0 0.45rem; }
+
+    @media print {
+      html { font-size: 12pt; }
+      body { background: #fff; color: #111; }
+      .toolbar, .skip { display: none; }
+      .page { width: 100%; padding: 0; }
+      a { color: inherit; text-decoration: none; }
+      h2 { break-after: avoid; }
+      table, .figure, .callout { break-inside: avoid; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <article class="page" id="main">
+    <p class="kicker">Spatiotemporal composability · 技术阅读</p>
+    <h1>运行时装卸插件，还要对</h1>
+    <p class="dek">一篇预印本把进程内动态组合拆成两根轴。上半给人话，下半给限度。论文案例是 Koishi，不是 dsh。</p>
+    <div class="meta">
+      <span>Shi, Zhang, Cui · 2026-08-13 草稿 · 88 页</span>
+      <span>三家精读读后分 7 · 内部对照符合度约 6</span>
+      <span>可打印 / 可截图</span>
+    </div>
+    <div class="toolbar">
+      <button type="button" onclick="window.print()">打印或存 PDF</button>
+    </div>
+
+    <hr class="lead-rule">
+    <p>插件能装上，不算本事。运行时把它卸掉、换成新的，共享环境还不乱——这才是难的。一篇 88 页预印本把这件事拆成两根轴：你改过的怎么拆干净，别人还在用你时能不能真拆。它不是「无限进化」宣言，也不是区块链协议。它是在说：动态组合可以对，但要对得有纪律。</p>
+    <p>论文全名 <em>A Programming Paradigm for Spatiotemporal Composability</em>（一种面向时空可组合性的编程范式）。下面分两层写。先给不太读程序语言理论的人，再给已经知道依赖注入、生命周期的人。两层读完，应能分清论文、Cordis、产品三件东西。</p>
+
+    <h2>上半：先忘掉定理</h2>
+
+    <h3>框架在挡什么</h3>
+    <p>静态组合在启动前把零件焊死：函数调用、模块 import、继承。动态组合允许零件在运行中被加载、卸载、改配置。插件宿主和 agent harness<span class="gloss">（智能体运行时）</span>都要这个。</p>
+    <p>常见替代很粗。操作系统用进程换「能停能起」，容器编排用服务换「能发现能替换」。代价是重启丢掉进程内状态，同地址空间的依赖说不清，交互被迫走网络。</p>
+    <p>这篇论文问的是更窄、也更硬的问题：<strong>进程内</strong>把插件装上、卸下、热替换，系统还要对。</p>
+    <p>贯穿例子。插件 A 提供「发消息」。插件 B 依赖它，收到用户指令后调用这个服务。用户后来卸掉 A，或者把 A 换成 A'。B 还指着旧的 A。框架若立刻拆 A，B 调到的就是一块空地。</p>
+
+    <h3>四个词</h3>
+    <p>后面一直用英文标识。</p>
+    <dl class="words">
+      <dt>component <span class="gloss">组件</span></dt>
+      <dd>插件的定义。声明自己需要什么、能提供什么、装上时跑哪段代码。</dd>
+      <dt>fiber <span class="gloss">纤程</span></dt>
+      <dd>这个插件的一次活实例。装一次就有一条 fiber。</dd>
+      <dt>effect <span class="gloss">效应</span></dt>
+      <dd>装上时对共享运行时做的修改，例如把「发消息」登记进去。每次 effect 必须交回一个 <code>inverse</code>（逆）：当初怎么改，现在怎么拆。</dd>
+      <dt>coeffect <span class="gloss">余效应</span></dt>
+      <dd>插件从运行时读走的依赖。B 不自己实现「发消息」，只声明「我要用这个 key」，运行时帮它找到当前的 provider（供给者）。</dd>
+    </dl>
+    <p>插件不互相 import，只跟共享的 <code>context</code>（上下文）说话。</p>
+    <ol class="walk">
+      <li>装 A。A 的 fiber 跑 effect，把「发消息」写进 context，把 inverse 交给运行时。A 变为 Active。</li>
+      <li>装 B。B 声明需要「发消息」。运行时看到 A 正在提供，才让 B 启动。B 记下：这个服务来自 A 的 fiber。</li>
+      <li>卸 A，或把 A 换成 A'。B 还指着 A，所以 A 不能立刻拆干净。框架先让 A 停止对外提供，等 B 拆完（或对着新的 A' 再装），再真正跑 A 的 inverse。</li>
+    </ol>
+
+    <h3>时间轴：装上时记下怎么拆</h3>
+    <p>A 装上时，每做一件事就交一个 inverse。若它连续登记服务、挂监听、改一项配置，运行时把这些 inverse 叠成一份 <code>accumulator</code>（累加器）：后记下的先执行。</p>
+    <p>卸 A 时，运行时不猜怎么拆，只按反序跑这份 accumulator。后装的先拆。这样每一刀 inverse 碰到的，是它当初改完后的那个状态。</p>
+    <p>A 换成 A' 也是同一套：旧 fiber 拆完，再装新的。运行时不检查 inverse 写得对不对；写错了，拆就会拆错。</p>
+
+    <h3>空间轴：别人还在用你，就不能真拆</h3>
+    <p>B 用 coeffect 声明依赖。运行时给每条 fiber 算一份 <code>target</code>（目标视图）：按当前 context，这条 fiber 该对着谁运行。</p>
+    <p>启动条件不是「target 非空」。条件是 <strong>target ≠ ⊥</strong>。⊥ 的意思是「现在不该跑」：被标记退役，或声明的依赖还没人提供。B 如果什么都不依赖（声明是空集），得到的是空映射，空映射仍然不是 ⊥，它照样启动。</p>
+    <p>B 启动成功后，记下当时解析到的是 A。这叫 <code>committed view</code>（已提交视图）。之后 B 按这份记录去调「发消息」。</p>
+    <p>用户要卸 A 时，B 的 committed view 还指着 A。卸分成两步：</p>
+    <ol>
+      <li>A 先 <strong>L-Leave</strong>：停止对外提供。新来的人看不到它。B 拆除过程中仍可读自己当初提交的那份绑定。</li>
+      <li>等到没有已安装的 fiber 还把「发消息」解析到 A（论文写 <strong>¬relied</strong>，没有人还依赖你），才 <strong>L-Unload</strong>：真正跑 accumulator。</li>
+    </ol>
+    <p>A 换成 A' 时，B 的 target 变了：同一个 key，provider 从 A 变成 A'。即使「发消息」一直都在，B 仍会离开，再按新 provider 重装。驱动生命周期的是「对着谁跑」，不是「这个服务在不在」。</p>
+
+    <h3>定理在挡什么</h3>
+    <p>定理不是另一套理论。上面两根轴已经是框架。定理是给这两根轴写「不会发生的坏事」。Proof 可以先不看。</p>
+    <table>
+      <thead>
+        <tr>
+          <th>编号</th>
+          <th>人话保证</th>
+          <th>对应动作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Thm 16</td>
+          <td>按反序拆时，每一刀 inverse 都碰到自己当初改完的状态</td>
+          <td>装时记下；卸时后装先拆</td>
+        </tr>
+        <tr>
+          <td>Def 46</td>
+          <td>启动靠 target ≠ ⊥，不是「映射非空」</td>
+          <td>依赖齐了，或声明为空，都可以开始</td>
+        </tr>
+        <tr>
+          <td>Thm 63</td>
+          <td>没人提供时不启动；dependents 拆完之前不撤回绑定</td>
+          <td>L-Leave 先停供，¬relied 之后才 L-Unload</td>
+        </tr>
+        <tr>
+          <td>Thm 66</td>
+          <td>「等 dependents」不会永远等下去（前提：无环）</td>
+          <td>有环卡在 Inactive；无环则能卸完</td>
+        </tr>
+        <tr>
+          <td>Thm 73</td>
+          <td>在独立性、无失败、供给齐全时，静默态才对得上最终配置</td>
+          <td>插、退、改完后收到一个稳态</td>
+        </tr>
+        <tr>
+          <td>Thm 61</td>
+          <td>交错时一条 fiber 只拆自己、不拆别人</td>
+          <td>independence 是假设，不是定理送的</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Theorem 73 保证的是静默后的<strong>状态</strong>，不是已经发出去的消息。Independence 是 61 和 73 共用的前提，不是 73 自己证出来的。作者写的 inverse 为真，也是前提，运行时不验证。</p>
+    <p class="callout">读到这里，你可以停。下面是给已经知道依赖、生命周期、形式化限度的人。</p>
+
+    <h2>下半：两轴、三层、该借什么</h2>
+
+    <h3>两轴不是「调度」和「分布」</h3>
+    <p>时间轴不是「按时间调度」。空间轴不是「按机器分布」。</p>
+    <ul>
+      <li><strong>时间可组合性</strong>（temporal composability）：卸下一个组件时，它在共享环境上做的修改必须能被完整、安全地撤销。</li>
+      <li><strong>空间可组合性</strong>（spatial composability）：组件必须能声明、发现、解析彼此依赖，并在依赖变化时协调生命周期。</li>
+    </ul>
+    <p>我们读下来，相对 OSGi 一类系统更硬的是停供和真拆拆开（<strong>L-Leave / ¬relied</strong>），不是 effect 带 inverse。后者是 RAII / <code>useEffect</code> / saga 的亲戚。这是交叉后的读法，不是论文自证，也不是对照实验。</p>
+
+    <figure class="figure">
+      <div class="axes">
+        <div class="axis">
+          <div class="tag">Temporal</div>
+          <h4>时间轴</h4>
+          <p>装上时记下 inverse，卸时按 LIFO 跑 accumulator。运行时不验 inverse 写得对不对。</p>
+        </div>
+        <div class="axis focal">
+          <div class="tag">Spatial · 硬核</div>
+          <h4>空间轴</h4>
+          <p>L-Leave 先停供。¬relied 之后才 L-Unload。对着谁跑，比服务在不在更重要。</p>
+        </div>
+      </div>
+      <div class="stack" role="img" aria-label="三层：论文、Cordis、dsh">
+        <div class="layer">
+          <span class="idx">L1</span>
+          <span class="name">论文 · 形式模型</span>
+          <span class="note">演算 / 定理</span>
+        </div>
+        <div class="layer">
+          <span class="idx">L2</span>
+          <span class="name">Cordis · 元框架</span>
+          <span class="note">生产跑 v3</span>
+        </div>
+        <div class="layer focal">
+          <span class="idx">L3</span>
+          <span class="name">dsh · agent 产品</span>
+          <span class="note">不是论文案例</span>
+        </div>
+      </div>
+      <figcaption>两轴是框架。三层不要混。虚线：论文 §5 对应 Cordis；Cordis → Koishi 生产跑 v3；§1.2.2 / §8 对 dsh 只是未来验证。</figcaption>
+    </figure>
+
+    <h3>independence 是假设</h3>
+    <p>多组件交错时，一条 fiber 的 accumulator 只拆自己——这件事需要 <strong>pairwise independence</strong>（两两独立）。论文用观察等价和「每个共享位置都是一个 coeffect key」的纪律，把独立性从口号收成可满足条件：不同 key 上的操作独立；在可交换 key 上，由 coeffect 介导的 effect 独立。</p>
+    <p>可交换的典型是路由表、监听器表。不可交换的典型是有序 middleware 链。非交换部分不靠 effect 交换，而靠：组件内 accumulator 的 LIFO，以及组件间声明的 coeffect 顺序。</p>
+    <p>运行时<strong>不检查</strong>独立性，也不检查 inverse 是否为真。这是作者义务。Theorem 73 还要供给齐全、无失败 fiber、依赖无环。摘要里的 “completely revert” 必须读成观察等价上的恢复，而且只覆盖系统能独占修改的 acquisition（获取留下的记录）。已经 write / send 出去的 emission（排放）不在保证里。</p>
+    <p>演算里没有 realm（领域）。实现有。HMR（热模块替换）不在 Theorem 73 许可内。不要用 73 证明「热改插件一定安全」。</p>
+
+    <h3>三层：论文 ≠ Cordis ≠ dsh</h3>
+    <ol>
+      <li><strong>论文。</strong> 一套 context 对象加生命周期操作语义。标题叫编程范式，偏满。交付更像带跟踪的库级纪律。</li>
+      <li><strong>Cordis。</strong> TypeScript 元框架。§5 实现这套演算。Table 2 把符号映射到 <code>ctx.effect</code> / <code>inject</code> / fiber。</li>
+      <li><strong>DeepSeek Harness（dsh）。</strong> agent 产品，使用一份 vendored Cordis。PDF 零处写 DeepSeek Harness、capability seam、session log。作者单位含 DeepSeek-AI，不是正文主张。</li>
+    </ol>
+    <p>论文<strong>唯一点名的生产案例是 Koishi</strong>（聊天机器人框架，四年、4000+ 社区 plugin）。论文自己写效度威胁：单生态、单语言、观察性而非对照实验；是存在性与采用，不是定量对比。生产跑 Cordis v3，观察性采用，不是对正文 v4 演算的测试。</p>
+    <p>§1.2.2 把 self-evolving agent harness（自演进智能体运行时）列为动机。§8 写成 <em>a compelling direction for future validation</em>。情态是将来时。把 dsh 当作「下一个已完成案例」是读者外推。</p>
+
+    <h3>dsh 对照：实现好，不等于演算落地</h3>
+    <p>这是我们内部对照的读后分：实现质量 <strong>8</strong>，论文符合度约 <strong>6</strong>（一家交叉后写 5.5）。两套分数必须拆开。8 不是「很符合论文」。6 不是「实现差」。</p>
+    <p>真用了 effect / inject / fiber，不是空壳 DI。session、llm、agent-loop、tools 都是 Loader 行。preset 用 isolate 做每会话缝。</p>
+    <p>但形式假设没有变成运行时检查。动态执行不是沙箱。session log / waterfall / capability seam 是产品词，不要用论文定理给它们背书。日志是 emission：卸载插件不会收回已经写入的 <code>tool/call</code>。</p>
+    <p>产品纪律更硬，也更诚实：</p>
+    <ul>
+      <li>随产品发布的 profile 里，<strong>agent-loop 不能被模型热替换</strong>。新行为挂在扩展点。开发者在 boot 换 Loader 行是真能力；活会话里模型换脊柱是假。</li>
+      <li><code>cordis_*</code> 是 <strong>opt-in</strong>。默认 base / web / headless / standard 进程里，模型看不见这五个工具。<code>cordis</code> preset 会装；装了也不是 §1.2.2。<code>cordis_define</code> 只记账、不 apply。</li>
+      <li>模块 HMR 在 web / headless 默认关掉。CLI 留下的是配置监视，不是「默认热替换模块」。</li>
+    </ul>
+    <p><code>dsh ↔ §1.2.2</code> 切片三家都停在 3。活的是受限实验床，不是持续、少监督的自演化。</p>
+
+    <h3>企业该借思想，不借进程</h3>
+    <p>企业要的不是「更会写插件的 coding agent」。要的是：同一类任务走同一条写路径，改账有证据，批错能停。</p>
+    <p>该借的是姿态，不是 npm，也不是活进程里的 fiber。有人还在用旧版本，只停供，不真拆。</p>
+    <p>对外只收成原则：</p>
+    <ol>
+      <li><strong>写路径要单一。</strong> 模型不能在会话里另开一条经营写入。</li>
+      <li><strong>热加载不能进账本所在进程。</strong> 禁止把模型生成的代码送进系统记录（SoR）所在进程。</li>
+    </ol>
+    <p>不要借成：可替换 loop 进经营内核；无监督 codegen 热加载；把 session log 当成账本。有人把可装卸说成区块链，框架是错的。</p>
+    <p>dsh 若出现在企业图里，只做内部 coding sidecar。</p>
+
+    <h2>诚实结尾</h2>
+    <div class="scores">
+      <div class="score">
+        <div class="n">7</div>
+        <div class="l">三家独立精读的读后分。不是期刊分。</div>
+      </div>
+      <div class="score">
+        <div class="n">8 / ~6</div>
+        <div class="l">内部对照：实现质量 / 论文符合度。两套分不要焊。</div>
+      </div>
+      <div class="score">
+        <div class="n">Koishi</div>
+        <div class="l">唯一点名生产案例。生产跑 v3。§1.2.2 是未来验证。</div>
+      </div>
+    </div>
+    <p>三家独立精读，总分都停在 7。这是我们的读后分，不是期刊分。没有人升到 8，也没有人打到 6。这是强的系统 × 程序语言混合稿，可投稿，但不是无条件的基础定理，也不是已被生产验证的编程范式。</p>
+    <p>可依赖的是三块：单侧、按状态的 inverse 加 LIFO accumulator；把拆除窗口和供给窗口拆开的 L-Leave / ¬relied；以及在独立性、无失败、供给齐全前提下把静默态看成最终配置。Koishi 是采用证据，不是对演算的测试。§1.2.2 仍是未来验证。</p>
+    <p>dsh 把 Cordis 用成了真插件宿主，实现质量 8；对照论文，符合度约 6。值得读，不是圣经。不要用它证明「热改插件一定安全」，也不要用它卖无限进化。</p>
+    <p>把运行时组合说清楚，本身就够当一条技术主张。</p>
+
+    <footer>
+      <p>宣传稿，不是论文附件。事实核对应回上级学习笔记：<code>plain.zh.md</code>、<code>reviews/discussion.md</code>、<code>reviews/dsh-vs-paper-discussion.md</code>。</p>
+      <p>未把 dsh 写成论文案例。未卖无监督自进化或区块链。PDF：<a href="https://raw.githubusercontent.com/cordiverse/paper/main/paper.pdf">cordiverse/paper</a>。</p>
+    </footer>
+  </article>
+</body>
+</html>

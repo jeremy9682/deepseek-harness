@@ -1,0 +1,5 @@
+# Regenerated film / VO stay local if they appear again. Films were deleted; see CONVERSATION.md §7.3.
+*.mp4
+*.webm
+*.mp3
+.record-tmp/

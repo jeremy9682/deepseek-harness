@@ -1,0 +1,33 @@
+%% 视图 b：component (d, p, e) 与 fiber 生命周期
+%% 来源: 论文 Definition 43–49, Figure 1–2, §4.3
+flowchart TB
+  subgraph component [component = (d, p, e)]
+    d["d: coeffect specification 声明依赖"]
+    p["p: provision 可写入的 key 集合"]
+    e["e: witnessed effect function / iterator"]
+  end
+
+  subgraph fiber [fiber = 一次实例化]
+    name["name n / fiber.uid"]
+    parent["parent pi / fiber.parent"]
+    table["own table sigma"]
+    retire["retirement flag tau"]
+    theta["lifecycle state theta"]
+  end
+
+  component -->|"O-Insert / ctx.use"| fiber
+
+  subgraph life [theta: 带进行中转移的生命周期]
+    inactive["Inactive(zeta)"]
+    reloading["Reloading(i, g, omega)"]
+    active["Active(g, omega)"]
+    unloading["Unloading(g, omega, zeta)"]
+    inactive -->|"L-Begin"| reloading
+    reloading -->|"L-Iter"| reloading
+    reloading -->|"L-Finish"| active
+    reloading -->|"L-Divert / L-Raise"| unloading
+    active -->|"L-Leave"| unloading
+    unloading -->|"L-Unload 且 not relied"| inactive
+  end
+
+  theta --> life

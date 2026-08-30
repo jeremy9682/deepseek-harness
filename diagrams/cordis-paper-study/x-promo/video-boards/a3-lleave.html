@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <title>A3 · 先停供</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="board.css">
+</head>
+<body>
+  <!--
+    assumptions: 空间轴 payoff。A 变灰但仍占位 = L-Leave。A 消失 = L-Unload，本帧禁止。
+    没有自进化、没有 A 自己长出 A'。
+  -->
+  <div class="stage">
+    <p class="kicker">方向 A · 空间轴</p>
+    <h1 class="display">先停供</h1>
+    <hr class="lead-rule">
+    <p class="dek">B 还指着 A。新来的人看不到 A。等 ¬relied，才跑 inverse。</p>
+
+    <div class="space-pair">
+      <article class="plug large dim">
+        <div class="who">PLUGIN A</div>
+        <div class="title">发消息</div>
+        <div class="meta">还在。只是停止对外提供。</div>
+        <span class="stamp">L-Leave</span>
+      </article>
+      <div class="lock">
+        <div class="bar"></div>
+        不能<br>L-Unload
+      </div>
+      <article class="plug large">
+        <div class="who">PLUGIN B</div>
+        <div class="title">发消息 ← A</div>
+        <div class="meta">committed view 未改。对着谁跑，不是服务在不在。</div>
+        <span class="stamp">仍依赖</span>
+      </article>
+    </div>
+
+    <footer class="board-meta">
+      <div class="swatches" aria-hidden="true">
+        <span class="swatch paper"></span>
+        <span class="swatch ink"></span>
+        <span class="swatch accent"></span>
+      </div>
+      <p class="temper">气质：纸上演算。灰 ≠ 消失。¬relied 之后才真拆。</p>
+      <div class="case">
+        <img src="assets/koishi-logo.png" alt="">
+        <span>论文案例 Koishi · 不是 dsh</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

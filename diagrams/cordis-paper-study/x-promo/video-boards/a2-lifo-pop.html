@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <title>A2 · 后记先拆</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="board.css">
+</head>
+<body>
+  <!--
+    assumptions: 时间轴 payoff。只动顶卡，下面两张不动。
+    不画「运行时在检查 inverse」——论文说不验，写错了拆就错。
+  -->
+  <div class="stage">
+    <p class="kicker">方向 A · 时间轴</p>
+    <h1 class="display">后记先拆</h1>
+    <hr class="lead-rule">
+    <p class="dek">卸 A 时不猜。只按反序跑 accumulator。写错了，拆就会拆错。</p>
+
+    <div class="hero-stack">
+      <article class="inv i1">
+        <span class="idx">01</span>
+        <span class="name">登记「发消息」</span>
+        <span class="note">还压在底</span>
+      </article>
+      <article class="inv i2">
+        <span class="idx">02</span>
+        <span class="name">挂监听</span>
+        <span class="note">下一刀</span>
+      </article>
+      <article class="inv i3 focal">
+        <span class="idx">03 LIFO</span>
+        <span class="name">改一项配置</span>
+        <span class="note">先弹开</span>
+      </article>
+    </div>
+
+    <p class="lifo-note">后记下的<br>先执行。</p>
+
+    <footer class="board-meta">
+      <div class="swatches" aria-hidden="true">
+        <span class="swatch paper"></span>
+        <span class="swatch ink"></span>
+        <span class="swatch accent"></span>
+      </div>
+      <p class="temper">气质：纸上演算。一镜只弹一张 inverse。</p>
+      <div class="case">
+        <img src="assets/koishi-logo.png" alt="">
+        <span>论文案例 Koishi · 不是 dsh</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <title>灰盒 · 四词 / 限度</title>
+  <link rel="stylesheet" href="board.css">
+  <style>
+    .thumb-label {
+      position: absolute; left: 6.25%; top: 3.2%;
+      font-family: var(--mono); font-size: 16px; color: var(--soft); letter-spacing: 0.12em;
+    }
+    .box {
+      position: absolute; background: #d8d2c6; color: #2d3142;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--mono); font-size: 18px; text-align: center; line-height: 1.35;
+    }
+    .word {
+      position: absolute; width: 20%; height: 12%;
+      background: #cfc8b8; border: 1px dashed rgba(45,49,66,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif); font-size: 28px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 灰盒只验构图。四词 + 限度是静帧未出的口播段。 -->
+  <section id="f-four" class="stage">
+    <p class="thumb-label">THUMB · four-words · 验收 f-four</p>
+    <div class="box" style="left:6.25%;top:9%;width:22%;height:14%">大字：四个词 22%</div>
+    <div class="word" style="left:8%;top:32%">component</div>
+    <div class="word" style="left:30%;top:32%">fiber</div>
+    <div class="word" style="left:52%;top:32%">effect+inverse</div>
+    <div class="word" style="left:74%;top:32%">coeffect</div>
+    <div class="box" style="left:18%;top:52%;width:28%;height:30%">栈 28% · 后景</div>
+    <div class="box" style="left:54%;top:52%;width:18%;height:14%">A 发消息</div>
+    <div class="box" style="left:76%;top:52%;width:18%;height:14%">B 依赖</div>
+  </section>
+</body>
+</html>

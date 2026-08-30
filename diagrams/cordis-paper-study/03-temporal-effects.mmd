@@ -1,0 +1,17 @@
+%% 视图 c：时间轴 — effect 安装与撤销
+%% 来源: §3.1, Theorem 7 / 16 / 61, Corollary 21 / 62
+flowchart LR
+  gamma0["初始状态 gamma_0"]
+  apply1["应用 e1 得到 (delta1, g1)"]
+  apply2["应用 e2 得到 (delta2, g2)"]
+  acc["accumulator phi = g1 circ g2"]
+  recover["recover / L-Unload 按 LIFO 跑 inverse"]
+  back["回到 gamma_0 上的 soundness"]
+
+  gamma0 --> apply1 --> apply2 --> acc --> recover --> back
+
+  subgraph indep [独立性允许非 LIFO]
+    note["pairwise independent 时任意排列 inverse 仍回到 gamma_0"]
+  end
+
+  recover -.-> indep

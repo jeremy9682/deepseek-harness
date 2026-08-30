@@ -1,0 +1,1 @@
+四个词。 component，是定义。 fiber，是装上的那一次。 effect 必须交 inverse。也就是怎么拆。 coeffect 只声明依赖。插件不互相 import。只跟 context 说话。

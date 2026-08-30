@@ -1,0 +1,32 @@
+%% 视图 a：论文层 / Cordis 实现层 / dsh 产品层（三层不得混为一谈）
+%% 论文不声称 dsh 是其案例；waterfall 不是论文核心词。
+flowchart TB
+  subgraph paperLayer [论文层: 形式模型]
+    thesis["时空可组合性 spatiotemporal composability"]
+    temporal["时间轴: revertible effects"]
+    spatial["空间轴: reactive coeffects"]
+    gamma["统一 context 类型 Gamma_inf"]
+    calc["动态组合演算: component + fiber"]
+    thesis --> temporal
+    thesis --> spatial
+    temporal --> gamma
+    spatial --> gamma
+    gamma --> calc
+  end
+
+  subgraph cordisLayer [Cordis 实现层: 元框架]
+    core["core library: ctx.effect / get / set"]
+    loader["component loader: 配置调和 + HMR"]
+    koishi["案例: Koishi chatbot 框架"]
+    core --> loader
+    loader --> koishi
+  end
+
+  subgraph dshLayer [dsh 产品层: 不在论文主张内]
+    dsh["DeepSeek Harness: agent 产品"]
+    seams["capability seams / waterfall / session log"]
+    dsh --> seams
+  end
+
+  calc -.->|"§5 实现对应, 非同一对象"| core
+  paperLayer -.->|"§1.2.2 动机与 §8 未来验证, 非已完成案例"| dshLayer

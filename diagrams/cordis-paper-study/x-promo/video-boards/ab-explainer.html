@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <title>两根轴 · 装上记下怎么拆</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <style>
+:root {
+  --paper: #f6f3ec;
+  --paper-2: #efeae0;
+  --ink: #2d3142;
+  --muted: #4f5d75;
+  --soft: #7a8399;
+  --rule: rgba(45, 49, 66, 0.12);
+  --rule-strong: rgba(45, 49, 66, 0.22);
+  --accent: #eb6c36;
+  --accent-tint: rgba(235, 108, 54, 0.1);
+  --serif: "Noto Serif SC", "Songti SC", "Source Han Serif SC", serif;
+  --sans: "IBM Plex Sans", "PingFang SC", "Noto Sans SC", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+body {
+  font-family: var(--sans);
+  text-rendering: optimizeLegibility;
+}
+
+.stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  background:
+    radial-gradient(1200px 700px at 18% 8%, rgba(235, 108, 54, 0.05), transparent 58%),
+    linear-gradient(180deg, #f8f5ee 0%, var(--paper) 40%, #f3efe6 100%);
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 47px,
+      rgba(45, 49, 66, 0.035) 48px
+    );
+  pointer-events: none;
+}
+
+.kicker {
+  position: absolute;
+  left: 6.25%;
+  top: 5.2%;
+  font-family: var(--mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.display {
+  position: absolute;
+  left: 6.25%;
+  top: 9.4%;
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 96px;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.dek {
+  position: absolute;
+  left: 6.25%;
+  top: 20.6%;
+  width: 36%;
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.lead-rule {
+  position: absolute;
+  left: 6.25%;
+  top: 19.2%;
+  width: 56px;
+  height: 3px;
+  background: var(--accent);
+  border: 0;
+}
+
+.columns {
+  position: absolute;
+  left: 6.25%;
+  right: 6.25%;
+  top: 26.5%;
+  bottom: 14%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.4%;
+}
+
+.axis {
+  position: relative;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  padding: 4.2% 5.2% 4.6%;
+}
+
+.axis .tag {
+  font-family: var(--mono);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.axis h2 {
+  margin: 8px 0 10px;
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.axis p {
+  margin: 0 0 22px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 28em;
+}
+
+.stack {
+  position: relative;
+  height: 340px;
+}
+
+.inv {
+  position: absolute;
+  left: 0;
+  right: 8%;
+  height: 96px;
+  background: #fffdf8;
+  border: 1px solid var(--rule-strong);
+  box-shadow: 0 10px 24px rgba(45, 49, 66, 0.06);
+  padding: 16px 22px;
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.inv .idx {
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--soft);
+}
+
+.inv .name {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.inv .note {
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.inv.i1 { bottom: 0; z-index: 1; }
+.inv.i2 { bottom: 78px; z-index: 2; }
+.inv.i3 { bottom: 156px; z-index: 3; }
+
+.inv.focal {
+  background: #fff8f3;
+  border-color: rgba(235, 108, 54, 0.45);
+}
+
+.pair {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  gap: 10px;
+  height: 360px;
+}
+
+.plug {
+  background: #fffdf8;
+  border: 1px solid var(--rule-strong);
+  padding: 18px 22px;
+}
+
+.plug .who {
+  font-family: var(--mono);
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  color: var(--soft);
+}
+
+.plug .title {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 600;
+  margin: 4px 0 6px;
+}
+
+.plug .meta {
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--accent);
+}
+
+.pin .line {
+  width: 42%;
+  height: 2px;
+  background: var(--accent);
+}
+
+.board-meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 11.2%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 28px;
+  padding: 0 6.25%;
+  border-top: 1px solid var(--rule);
+  background: rgba(246, 243, 236, 0.94);
+}
+
+.swatches { display: flex; gap: 10px; }
+.swatch {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--rule-strong);
+}
+.swatch.paper { background: var(--paper); }
+.swatch.ink { background: var(--ink); }
+.swatch.accent { background: var(--accent); }
+
+.temper {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.case {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--soft);
+}
+
+.case img {
+  width: 32px;
+  height: 32px;
+  display: block;
+}
+
+.hero-stack {
+  position: absolute;
+  left: 28%;
+  top: 28%;
+  width: 44%;
+  height: 52%;
+}
+
+.hero-stack .inv {
+  right: 0;
+  height: 110px;
+}
+
+.hero-stack .i1 { bottom: 8%; }
+.hero-stack .i2 { bottom: 28%; }
+.hero-stack .i3 {
+  bottom: 58%;
+  transform: translate(14%, -32%) rotate(-9deg);
+  box-shadow: 0 32px 56px rgba(45, 49, 66, 0.16);
+}
+
+.lifo-note {
+  position: absolute;
+  right: 8%;
+  top: 34%;
+  width: 18%;
+  font-family: var(--serif);
+  font-size: 28px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.space-pair {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 28%;
+  bottom: 16%;
+  display: grid;
+  grid-template-columns: 1fr 0.18fr 1fr;
+  align-items: center;
+  gap: 2%;
+}
+
+.plug.large { min-height: 280px; padding: 36px 40px; }
+.plug.dim {
+  background: #ece7dc;
+  color: #6b7280;
+  border-style: dashed;
+}
+
+.plug .stamp {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+}
+
+.lock {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 18px;
+  color: var(--soft);
+  line-height: 1.5;
+}
+
+.lock .bar {
+  width: 4px;
+  height: 120px;
+  margin: 0 auto 12px;
+  background: var(--rule-strong);
+}
+
+.window {
+  position: absolute;
+  left: 16%;
+  top: 15%;
+  width: 68%;
+  height: 70%;
+  background: #fffdf8;
+  border: 1px solid var(--rule-strong);
+  box-shadow: 0 28px 70px rgba(45, 49, 66, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.titlebar {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--rule);
+  background: #f3efe6;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #c8c2b6;
+}
+
+.wtitle {
+  flex: 1;
+  text-align: center;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.warn {
+  background: var(--accent);
+  color: #fffdf8;
+  font-family: var(--mono);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  padding: 10px 20px;
+}
+
+.rows {
+  padding: 28px 32px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 56px 1.2fr 1.4fr 160px;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 24px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.row .id {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 600;
+}
+
+.row .svc { font-size: 22px; }
+.row .bind {
+  font-family: var(--mono);
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.pill {
+  justify-self: end;
+  font-family: var(--mono);
+  font-size: 16px;
+  padding: 6px 12px;
+  border: 1px solid var(--rule-strong);
+  color: var(--muted);
+}
+
+.pill.on {
+  background: var(--accent-tint);
+  border-color: rgba(235, 108, 54, 0.4);
+  color: var(--accent);
+}
+
+.row.leave {
+  background: #ece7dc;
+  border-style: dashed;
+}
+
+.row.leave .id,
+.row.leave .svc { color: #6b7280; }
+
+.cursor {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 0 100%, 28% 72%, 62% 100%, 72% 86%, 42% 62%, 100% 62%);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
+}
+
+.film-eyebrow {
+  position: absolute;
+  left: 6.25%;
+  top: 5.2%;
+  font-family: var(--mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.film-card-title {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 600;
+  margin: 4px 0 6px;
+}
+.film-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 11.2%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 28px;
+  padding: 0 6.25%;
+  border-top: 1px solid var(--rule);
+  background: rgba(246, 243, 236, 0.94);
+}
+.word-row {
+  position: absolute;
+  left: 6.25%;
+  right: 6.25%;
+  top: 28%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4%;
+  z-index: 4;
+}
+.word-chip {
+  background: #fffdf8;
+  border: 1px solid var(--rule-strong);
+  padding: 16px 18px;
+  font-family: var(--mono);
+  font-size: 22px;
+  color: var(--ink);
+}
+.word-chip small {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--sans);
+  font-size: 16px;
+  color: var(--muted);
+}
+.word-chip.on {
+  background: #fff8f3;
+  border-color: rgba(235, 108, 54, 0.45);
+}
+.honest-line {
+  position: absolute;
+  left: 6.25%;
+  right: 6.25%;
+  bottom: 14%;
+  margin: 0;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--ink);
+}
+.unload-chip {
+  justify-self: end;
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--accent);
+  border: 1px solid rgba(235, 108, 54, 0.45);
+  background: #fff8f3;
+  padding: 6px 12px;
+}
+.hero-stack .i3 { transform: none; }
+.huashu-mark {
+  position: absolute;
+  bottom: 24px;
+  right: 32px;
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.4);
+  letter-spacing: 0.15em;
+  font-family: ui-monospace, monospace;
+  pointer-events: none;
+  z-index: 80;
+}
+#page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #d8d2c4;
+}
+#root { box-shadow: 0 24px 80px rgba(45, 49, 66, 0.18); }
+
+html, body { width: auto; height: auto; overflow: auto; background: #d8d2c4; }
+  </style>
+</head>
+<body>
+  <!--
+    assumptions: 方向 AB 已选定。hero = inverse 栈 + A/B，跨 scene morph。
+    口播为 Vidu Gentleman（本机 VIDU_TOKEN）。B 条「不是 dsh 已验证 / 示意」不撤。
+    form: 叠层才能后记先拆；变灰仍在才能和真拆区分。
+  -->
+  <div id="page"><div id="root"></div></div>
+  <script src="_narration/timeline.inline.js"></script>
+  <script type="text/babel">
+/**
+ * narration_stage.jsx · 解说驱动 Stage
+ *
+ * ╔══════════════════════════════════════════════════════════════════╗
+ * ║  🛑 用这套工具之前必读：references/voiceover-pipeline.md         ║
+ * ║                                                                  ║
+ * ║  铁律 #1: 整片是一个连续的运动叙事，不是一组独立场景             ║
+ * ║          You are not making 7 slides. You are directing 1 movie. ║
+ * ║                                                                  ║
+ * ║  铁律 #2: 选定 hero element 跨 scene 持续存在，不要每段一个新布局║
+ * ║                                                                  ║
+ * ║  铁律 #3: scene 之间禁止硬切（opacity 1→0/0→1）                  ║
+ * ║          要 morph，不要 cut                                      ║
+ * ║                                                                  ║
+ * ║  失败模式 #1（本 skill v1 实战踩坑）：                           ║
+ * ║          每个 Scene 各自独立 layout + cue 用 fade-up + scene 切换║
+ * ║          整页 opacity 切换 = 带配音的 PowerPoint = 质感归零       ║
+ * ║                                                                  ║
+ * ║  正确做法：把 hero 直接放在 <NarrationStage> 子级（不进 Scene）  ║
+ * ║          用 useNarration() 在 hero 里读 time/scene/cue 状态      ║
+ * ║          hero 自己根据当前时间决定形态 → 跨 scene 连续运动       ║
+ * ╚══════════════════════════════════════════════════════════════════╝
+ *
+ * 用法（inline 进 HTML 的 <script type="text/babel">）：
+ *   const { NarrationStage, Scene, Cue, useNarration } = NarrationStageLib;
+ *
+ *   const App = () => (
+ *     <NarrationStage timeline={TIMELINE} audioSrc="voiceover.mp3"
+ *                     width={1920} height={1080}>
+ *       <Scene id="intro">
+ *         <h1>什么是 token</h1>
+ *         <Cue id="question">
+ *           {(triggered) => triggered && <p>↑ 这是问题</p>}
+ *         </Cue>
+ *       </Scene>
+ *       <Scene id="token-2">
+ *         <Cue id="split">
+ *           {(triggered, progress) => (
+ *             <div style={{opacity: triggered ? 1 : 0.3}}>...</div>
+ *           )}
+ *         </Cue>
+ *       </Scene>
+ *     </NarrationStage>
+ *   );
+ *
+ * 时间源（自动二选一）：
+ *   - 录视频模式（window.__recording === true）：走 window.__time（外部 driver 推帧）
+ *   - 实播模式：走 <audio> 的 currentTime（用户点播放时和音频严格同步）
+ *
+ * 与 render-video.js 兼容：
+ *   - tick 第一帧设 window.__ready = true
+ *   - 录视频时检测 window.__recording 强制不播 audio、用 window.__time
+ *   - 暴露 window.__totalDuration 给 driver 算总帧数
+ *
+ * 依赖：React 18 + ReactDOM 18 + Babel standalone（同 animations.jsx）
+ */
+
+const NarrationStageLib = (() => {
+  const NarrationContext = React.createContext({
+    time: 0,
+    scene: null,
+    sceneTime: 0,
+    isCueTriggered: () => false,
+    cueProgress: () => 0,
+  });
+
+  /**
+   * 主组件：吃 timeline + audio，提供 context
+   *
+   * Props:
+   *   timeline       timeline.json 对象（必需）
+   *   audioSrc       voiceover.mp3 路径（必需）
+   *   width/height   Stage 尺寸，默认 1920x1080
+   *   background     默认 '#0e0e0e'
+   *   controls       是否显示底部播放条，默认 true
+   *   children       动画内容（用 <Scene>/<Cue> 组织）
+   */
+  function NarrationStage({
+    timeline,
+    audioSrc,
+    width = 1920,
+    height = 1080,
+    background = '#0e0e0e',
+    controls = true,
+    children,
+  }) {
+    const audioRef = React.useRef(null);
+    const [time, setTime] = React.useState(0);
+    const [playing, setPlaying] = React.useState(false);
+    const recording = typeof window !== 'undefined' && window.__recording === true;
+
+    // 暴露给 render-video.js
+    React.useEffect(() => {
+      if (typeof window === 'undefined') return;
+      window.__totalDuration = timeline.totalDuration;
+      window.__ready = true;
+    }, [timeline.totalDuration]);
+
+    // 时间 tick
+    React.useEffect(() => {
+      let raf;
+      if (recording) {
+        // Seek-render（render-video-seek.js 注入 window.__seekRender）：冻结自驱时钟，
+        // 由外部 window.__seek(t) 逐帧推进。每帧都是确定性 seek，不起 rAF。
+        if (typeof window !== 'undefined' && window.__seekRender) {
+          window.__seek = (t) => setTime(Math.min(t, timeline.totalDuration));
+          return;
+        }
+        // 录视频模式：rAF wall-clock 自驱动从 0 开始
+        // 兼容 render-video.js（它依赖动画自然推进 + window.__seek 复位）
+        let startedAt = null;
+        const tick = (now) => {
+          if (startedAt === null) startedAt = now;
+          setTime(Math.min((now - startedAt) / 1000, timeline.totalDuration));
+          raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+        // 暴露 __seek 给 render-video.js 在 ready 后调 __seek(0) 复位
+        if (typeof window !== 'undefined') {
+          window.__seek = (t) => {
+            startedAt = performance.now() - t * 1000;
+            setTime(t);
+          };
+        }
+      } else {
+        // 实播模式：跟随 audio.currentTime
+        const tick = () => {
+          if (audioRef.current && !audioRef.current.paused) {
+            setTime(audioRef.current.currentTime);
+          }
+          raf = requestAnimationFrame(tick);
+        };
+        tick();
+      }
+      return () => cancelAnimationFrame(raf);
+    }, [recording, timeline.totalDuration]);
+
+    // 当前 scene
+    const currentScene = React.useMemo(() => {
+      if (!timeline.scenes) return null;
+      // 找到 start <= time < end 的段。最后一段保留到 end
+      for (let i = 0; i < timeline.scenes.length; i++) {
+        const s = timeline.scenes[i];
+        const next = timeline.scenes[i + 1];
+        if (time >= s.start && (!next || time < next.start)) return s;
+      }
+      return timeline.scenes[0];
+    }, [time, timeline.scenes]);
+
+    const sceneTime = currentScene ? Math.max(0, time - currentScene.start) : 0;
+
+    // 找 cue 状态（按 absoluteTime 比较，跨 scene 也能查）
+    const allCues = React.useMemo(() => {
+      const map = {};
+      for (const s of timeline.scenes || []) {
+        for (const c of s.cues || []) {
+          map[c.id] = c;
+        }
+      }
+      return map;
+    }, [timeline.scenes]);
+
+    const isCueTriggered = React.useCallback(
+      (cueId) => {
+        const c = allCues[cueId];
+        if (!c) return false;
+        return time >= c.absoluteTime;
+      },
+      [allCues, time],
+    );
+
+    /** 触发后多少秒 0→1，>1 后保持 1。用于 cue 后做渐入动画 */
+    const cueProgress = React.useCallback(
+      (cueId, ramp = 0.5) => {
+        const c = allCues[cueId];
+        if (!c) return 0;
+        const dt = time - c.absoluteTime;
+        if (dt <= 0) return 0;
+        if (dt >= ramp) return 1;
+        return dt / ramp;
+      },
+      [allCues, time],
+    );
+
+    const ctx = { time, scene: currentScene, sceneTime, isCueTriggered, cueProgress, timeline };
+
+    // play/pause/seek 控制
+    const handlePlayPause = () => {
+      if (!audioRef.current) return;
+      if (audioRef.current.paused) {
+        audioRef.current.play();
+        setPlaying(true);
+      } else {
+        audioRef.current.pause();
+        setPlaying(false);
+      }
+    };
+
+    const handleSeek = (e) => {
+      if (!audioRef.current) return;
+      const t = parseFloat(e.target.value);
+      audioRef.current.currentTime = t;
+      setTime(t);
+    };
+
+    const handleAudioEnded = () => setPlaying(false);
+
+    return (
+      <NarrationContext.Provider value={ctx}>
+        <div
+          style={{
+            position: 'relative',
+            width,
+            height,
+            background,
+            overflow: 'hidden',
+            color: '#fff',
+            fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif',
+          }}
+        >
+          {children}
+        </div>
+        {!recording && (
+          <audio
+            ref={audioRef}
+            src={audioSrc}
+            preload="auto"
+            onEnded={handleAudioEnded}
+          />
+        )}
+        {!recording && controls && (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 12,
+              padding: '12px 16px',
+              background: '#1a1a1a',
+              color: '#ddd',
+              fontFamily: 'monospace',
+              fontSize: 13,
+              width,
+              boxSizing: 'border-box',
+            }}
+          >
+            <button
+              onClick={handlePlayPause}
+              style={{
+                padding: '6px 14px',
+                background: '#fff',
+                color: '#000',
+                border: 0,
+                borderRadius: 4,
+                cursor: 'pointer',
+                fontWeight: 600,
+              }}
+            >
+              {playing ? '❚❚ Pause' : '▶ Play'}
+            </button>
+            <input
+              type="range"
+              min={0}
+              max={timeline.totalDuration}
+              step={0.01}
+              value={time}
+              onChange={handleSeek}
+              style={{ flex: 1 }}
+            />
+            <span style={{ minWidth: 110, textAlign: 'right' }}>
+              {time.toFixed(2)} / {timeline.totalDuration.toFixed(2)}s
+            </span>
+            <span
+              style={{
+                padding: '4px 10px',
+                background: '#2a2a2a',
+                borderRadius: 4,
+                minWidth: 100,
+                textAlign: 'center',
+              }}
+            >
+              {currentScene ? currentScene.id : '—'}
+            </span>
+          </div>
+        )}
+      </NarrationContext.Provider>
+    );
+  }
+
+  /**
+   * Scene 包裹器：只在指定 scene id 激活时渲染 children
+   *
+   * Props:
+   *   id        scene id（对应 timeline.scenes[].id）
+   *   children  渲染内容；可以是 ReactNode 或 (sceneTime, sceneInfo) => ReactNode
+   *   keepMounted 默认 false。设 true 则一直挂载只切换 visibility（动画连贯需要时用）
+   */
+  function Scene({ id, children, keepMounted = false }) {
+    const { scene, sceneTime } = React.useContext(NarrationContext);
+    const isActive = scene && scene.id === id;
+    if (!isActive && !keepMounted) return null;
+    const content = typeof children === 'function' ? children(sceneTime, scene) : children;
+    return (
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          opacity: isActive ? 1 : 0,
+          pointerEvents: isActive ? 'auto' : 'none',
+          transition: keepMounted ? 'opacity 0.2s' : undefined,
+        }}
+      >
+        {content}
+      </div>
+    );
+  }
+
+  /**
+   * Cue 包裹器：监听 cue 触发状态
+   *
+   * Props:
+   *   id        cue id（对应 timeline.scenes[].cues[].id）
+   *   ramp      cue 触发后 progress 0→1 的 ramp 时长（秒），默认 0.5
+   *   children  必须是函数：(triggered: bool, progress: 0-1) => ReactNode
+   */
+  function Cue({ id, ramp = 0.5, children }) {
+    const { isCueTriggered, cueProgress } = React.useContext(NarrationContext);
+    const triggered = isCueTriggered(id);
+    const progress = cueProgress(id, ramp);
+    return children(triggered, progress);
+  }
+
+  /** Hook：在自定义组件里直接拿 narration 状态 */
+  function useNarration() {
+    return React.useContext(NarrationContext);
+  }
+
+  /**
+   * splitChunkToLines · 把一段文字按标点切成 ≤maxLen 字的短行
+   *
+   * 用于字幕显示——B 站标准是单行 ≤12 字便于阅读。本函数：
+   * 1. 先按强标点（。！？\n）切句，绝不跨句号截断
+   * 2. 每句 ≤ maxLen 直接用，否则按弱标点（，、；：）切片合并
+   * 3. 中英混合：英文/数字按 0.5 字算视觉宽度
+   * 4. 兜底硬切（罕见：单个标点段超 maxLen）
+   *
+   * @param text   原文
+   * @param maxLen 单行最大视觉长度，默认 13（≈12 字 + 一个标点）
+   * @returns 切好的字幕行数组
+   */
+  function visualLen(s) {
+    let n = 0;
+    for (const ch of s) n += /[a-zA-Z0-9 .,'":;\-]/.test(ch) ? 0.5 : 1;
+    return n;
+  }
+  function splitChunkToLines(text, maxLen = 13) {
+    const lines = [];
+    const sentences = [];
+    let buf = '';
+    for (const ch of text) {
+      buf += ch;
+      if ('。！？\n'.includes(ch)) { if (buf.trim()) sentences.push(buf.trim()); buf = ''; }
+    }
+    if (buf.trim()) sentences.push(buf.trim());
+    for (const sent of sentences) {
+      if (visualLen(sent) <= maxLen) { lines.push(sent); continue; }
+      const parts = [];
+      let pbuf = '';
+      for (const ch of sent) {
+        pbuf += ch;
+        if ('，、；：'.includes(ch)) { parts.push(pbuf); pbuf = ''; }
+      }
+      if (pbuf) parts.push(pbuf);
+      let merged = '';
+      for (const p of parts) {
+        if (visualLen(merged) + visualLen(p) <= maxLen) merged += p;
+        else { if (merged) lines.push(merged); merged = p; }
+      }
+      if (merged) {
+        if (visualLen(merged) <= maxLen) lines.push(merged);
+        else {
+          let hbuf = '';
+          for (const ch of merged) { hbuf += ch; if (visualLen(hbuf) >= maxLen) { lines.push(hbuf); hbuf = ''; } }
+          if (hbuf) lines.push(hbuf);
+        }
+      }
+    }
+    return lines.filter(l => l.trim());
+  }
+
+  /**
+   * Subtitles · B 站风格字幕组件（白光晕深墨字，无背景，按 chunks 时间显示）
+   *
+   * 自动从当前 scene.chunks 取活动 chunk，按 splitChunkToLines 切成短行，
+   * 按字数比例分配 chunk 时间窗给每行显示。
+   *
+   * 必需：timeline.scenes[].chunks[]（narrate-pipeline.mjs 已默认输出）
+   *
+   * Props（可覆盖默认样式）：
+   *   bottom    距底部像素，默认 90（不贴边）
+   *   fontSize  字号，默认 32
+   *   color     字色，默认深墨 #1a1a1a（适合浅纸白底）
+   *   haloColor 光晕色，默认 rgba(245,241,232,0.9)（适合 #f5f1e8 底）
+   *   maxLen    单行最大视觉长度，默认 13
+   *
+   * 深底场景：把 color 改成 '#fff'，haloColor 改成 'rgba(0,0,0,0.85)' 即可。
+   *
+   * 卡拉OK模式（字级高亮，需 timeline chunks 里带 words——narrate-pipeline.mjs 默认输出）：
+   *   karaoke       true 开启，默认 false。整行显示，读到哪个字哪个字变色
+   *   karaokeColor  已读字的颜色，默认品牌橙 '#e8590c'
+   *   chunk 没有 words 数据时自动回落到普通 chunk 模式，调用方不用做判断。
+   *   注意：words 是 TN 后文本（"2025"→"二零二五"），卡拉OK行直接由 words 拼出，
+   *   保证高亮与发音严格对齐（与 chunk.text 原文可能有差异）。
+   */
+  function splitWordsToLines(words, maxLen = 13) {
+    // 把字级时间戳 token 贪心打包成 ≤maxLen 的行；强标点（。！？）后强制换行，绝不跨句号
+    const lines = [];
+    let cur = [];
+    let curLen = 0;
+    for (const w of words) {
+      const wLen = visualLen(w.text);
+      if (cur.length > 0 && curLen + wLen > maxLen) { lines.push(cur); cur = []; curLen = 0; }
+      cur.push(w);
+      curLen += wLen;
+      if (/[。！？]\s*$/.test(w.text)) { lines.push(cur); cur = []; curLen = 0; }
+    }
+    if (cur.length > 0) lines.push(cur);
+    return lines;
+  }
+
+  function Subtitles({ bottom = 90, fontSize = 32, color = '#1a1a1a', haloColor = 'rgba(245,241,232,0.9)', maxLen = 13, karaoke = false, karaokeColor = '#e8590c' } = {}) {
+    const { time, scene } = React.useContext(NarrationContext);
+    if (!scene || !scene.chunks) return null;
+    const active = scene.chunks.find(c => time >= c.absoluteStart && time < c.absoluteEnd);
+    if (!active) return null;
+
+    // —— 卡拉OK模式：整行显示 + 逐字高亮（读到即变色，无 CSS transition，seek 渲染确定性）——
+    if (karaoke && active.words && active.words.length > 0) {
+      const wordLines = splitWordsToLines(active.words, maxLen);
+      let activeWLine = wordLines[0];
+      for (const ln of wordLines) {
+        if (time >= ln[0].absoluteStart) activeWLine = ln;
+        else break;
+      }
+      const lineStart = activeWLine[0].absoluteStart;
+      const lineProg = Math.max(0, Math.min(1, (time - (lineStart - 0.15)) / 0.15)); // 行提前 0.15s 淡入
+      return React.createElement('div', {
+        style: { position: 'absolute', left: 0, right: 0, bottom, display: 'flex', justifyContent: 'center', pointerEvents: 'none', zIndex: 50 },
+      }, React.createElement('div', {
+        key: lineStart,
+        style: {
+          fontFamily: '"PingFang SC", "Noto Sans SC", -apple-system, sans-serif',
+          fontSize, fontWeight: 600,
+          letterSpacing: '0.04em', lineHeight: 1.2, textAlign: 'center',
+          textShadow: `0 0 6px ${haloColor}, 0 0 12px ${haloColor}, 0 1px 2px rgba(255,255,255,0.5)`,
+          opacity: lineProg, transform: `translateY(${(1 - lineProg) * 4}px)`,
+        },
+      }, activeWLine.map((w, i) => React.createElement('span', {
+        key: i,
+        style: { color: time >= w.absoluteStart ? karaokeColor : color },
+      }, w.text))));
+    }
+
+    // —— 普通 chunk 模式（原有行为，不变）——
+    const lines = splitChunkToLines(active.text, maxLen);
+    if (lines.length === 0) return null;
+    const totalLen = lines.reduce((s, l) => s + visualLen(l), 0);
+    const chunkDur = active.absoluteEnd - active.absoluteStart;
+    let acc = active.absoluteStart;
+    let activeLine = lines[lines.length - 1];
+    let lineStart = active.absoluteStart;
+    for (const line of lines) {
+      const dur = (visualLen(line) / totalLen) * chunkDur;
+      if (time < acc + dur) { activeLine = line; lineStart = acc; break; }
+      acc += dur;
+    }
+    const lineProg = Math.min(1, (time - lineStart) / 0.15);
+    return React.createElement('div', {
+      style: { position: 'absolute', left: 0, right: 0, bottom, display: 'flex', justifyContent: 'center', pointerEvents: 'none', zIndex: 50 },
+    }, React.createElement('div', {
+      key: lineStart,
+      style: {
+        fontFamily: '"PingFang SC", "Noto Sans SC", -apple-system, sans-serif',
+        fontSize, fontWeight: 600, color,
+        letterSpacing: '0.04em', lineHeight: 1.2, textAlign: 'center',
+        textShadow: `0 0 6px ${haloColor}, 0 0 12px ${haloColor}, 0 1px 2px rgba(255,255,255,0.5)`,
+        opacity: lineProg, transform: `translateY(${(1 - lineProg) * 4}px)`,
+      },
+    }, activeLine));
+  }
+
+  /**
+   * useSceneFade · scene 内辅助元素的软淡入淡出 helper
+   *
+   * 铁律第二条要求 scene 之间禁止硬切——但 scene 内辅助元素（数据卡、引用块）
+   * 一旦 cue 触发后默认会一直亮到 scene 结束。如果不淡出，离开本段进入下段时
+   * 这些元素会突兀地存在或瞬间消失。本 hook 提供 [入场淡入 → hold → 出场淡出] 的统一软切换。
+   *
+   * 用法（把 op 乘进辅助元素的 opacity）：
+   *   const op = useSceneFade('md-side', 0.6, 0.8);  // 进 0.6s, 出 0.8s
+   *   <Cue id="agents-md">{(t, p) => (
+   *     <div style={{ opacity: op * p }}>...</div>
+   *   )}</Cue>
+   *
+   * 这样数据卡片在 md-side 段开始 0.6s 内淡入，在段结束前 0.8s 开始淡出，
+   * 与下一段的辅助元素淡入形成 overlap，画面不出现硬切。
+   *
+   * @param sceneId  scene id
+   * @param fadeIn   入场淡入秒数（默认 0.5）
+   * @param fadeOut  出场淡出秒数（默认 0.5）
+   * @returns 0-1 之间的不透明度倍率
+   */
+  function useSceneFade(sceneId, fadeIn = 0.5, fadeOut = 0.5) {
+    const { time, timeline } = React.useContext(NarrationContext);
+    if (!timeline) return 0;
+    const s = timeline.scenes.find(x => x.id === sceneId);
+    if (!s) return 0;
+    const inT = (time - s.start) / fadeIn;
+    const outT = (s.end - time) / fadeOut;
+    const v = Math.min(1, Math.min(inT, outT));
+    return Math.max(0, v);
+  }
+
+  return { NarrationStage, Scene, Cue, useNarration, useSceneFade, Subtitles, splitChunkToLines, splitWordsToLines };
+})();
+
+if (typeof window !== 'undefined') {
+  Object.assign(window, { NarrationStageLib });
+}
+
+  </script>
+  <script type="text/babel">
+/* film-app.jsx · hero = inverse 栈 + 插件 A/B，跨 scene morph，不切页 */
+const { NarrationStage, useNarration, Subtitles } = window.NarrationStageLib;
+
+const expoOut = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp01 = (t) => Math.max(0, Math.min(1, t));
+
+const LAYOUT = {
+  hook: {
+    cam: 1.0, display: '两根轴',
+    dek: '装上时记下怎么拆。有人还在用，就不能真拆。',
+    eyebrow: '方向 A · 白板两轴',
+    stackX: 22, stackY: 60, stackS: 1, stackO: 1,
+    aX: 72, aY: 40, aS: 1, aO: 1, aDim: 0,
+    bX: 72, bY: 70, bS: 1, bO: 1,
+    winO: 0, words: 0, honest: 0, lock: 0, pop: 0,
+  },
+  'four-words': {
+    cam: 1.22, display: '四个词',
+    dek: '定义、装上的那一次、怎么拆、只声明依赖。',
+    eyebrow: '方向 A · 四个词',
+    stackX: 20, stackY: 74, stackS: 0.7, stackO: 0.5,
+    aX: 66, aY: 64, aS: 0.7, aO: 0.72, aDim: 0,
+    bX: 84, bY: 64, bS: 0.7, bO: 0.72,
+    winO: 0, words: 1, honest: 0, lock: 0, pop: 0,
+  },
+  example: {
+    cam: 1.3, display: '贯穿例子',
+    dek: 'A 提供发消息。B 依赖它。卸 A 不能立刻拆干净。',
+    eyebrow: '方向 A · 贯穿例子',
+    stackX: 12, stackY: 72, stackS: 0.52, stackO: 0.32,
+    aX: 36, aY: 54, aS: 1.12, aO: 1, aDim: 0,
+    bX: 68, bY: 54, bS: 1.12, bO: 1,
+    winO: 0, words: 0, honest: 0, lock: 0, pop: 0,
+  },
+  lifo: {
+    cam: 1.34, display: '后记先拆',
+    dek: '卸的时候不猜。只按反序跑 accumulator。写错了，拆就会拆错。',
+    eyebrow: '方向 A · 时间轴',
+    stackX: 44, stackY: 58, stackS: 1.12, stackO: 1,
+    aX: 86, aY: 24, aS: 0.38, aO: 0.22, aDim: 0,
+    bX: 86, bY: 38, bS: 0.38, bO: 0.22,
+    winO: 0, words: 0, honest: 0, lock: 0, pop: 0,
+  },
+  lleave: {
+    cam: 1.28, display: '先停供',
+    dek: '还在。只是停止对外提供。B 仍指着 A。',
+    eyebrow: '方向 A · 空间轴',
+    stackX: 10, stackY: 80, stackS: 0.38, stackO: 0.18,
+    aX: 32, aY: 54, aS: 1.18, aO: 1, aDim: 1,
+    bX: 70, bY: 54, bS: 1.18, bO: 1,
+    winO: 0, words: 0, honest: 0, lock: 1, pop: 1,
+  },
+  limits: {
+    cam: 1.0, display: '定理挡坏事',
+    dek: '独立性是假设。保证的是状态，不是已经发出去的消息。',
+    eyebrow: '方向 A · 限度',
+    stackX: 10, stackY: 82, stackS: 0.32, stackO: 0.12,
+    aX: 32, aY: 48, aS: 1.0, aO: 0.88, aDim: 1,
+    bX: 70, bY: 48, bS: 1.0, bO: 0.88,
+    winO: 0, words: 0, honest: 1, lock: 1, pop: 1,
+  },
+  'ui-demo': {
+    cam: 1.0, display: '示意',
+    dek: '',
+    eyebrow: '方向 B · 约 10s 补镜',
+    stackX: 50, stackY: 92, stackS: 0.2, stackO: 0,
+    aX: 50, aY: 40, aS: 0.9, aO: 0, aDim: 1,
+    bX: 50, bY: 56, bS: 0.9, bO: 0,
+    winO: 1, words: 0, honest: 0, lock: 0, pop: 1,
+  },
+};
+
+function mixLayout(from, to, t) {
+  const o = {};
+  for (const k of Object.keys(to)) {
+    if (typeof to[k] === 'number') o[k] = lerp(from[k] ?? to[k], to[k], t);
+    else o[k] = t < 0.45 ? from[k] : to[k];
+  }
+  return o;
+}
+
+function useHeroLayout() {
+  const { time, scene, timeline, isCueTriggered, cueProgress } = useNarration();
+  if (!scene) return { L: LAYOUT.hook, time, pop: 0, leave: 0, click: 0, cam: 1 };
+  const idx = timeline.scenes.findIndex((s) => s.id === scene.id);
+  const prevId = idx > 0 ? timeline.scenes[idx - 1].id : scene.id;
+  const from = LAYOUT[prevId] || LAYOUT.hook;
+  const to = LAYOUT[scene.id] || LAYOUT.hook;
+  const transitionDur = Math.min(1.8, scene.duration * 0.42);
+  const t = expoOut(clamp01((time - scene.start) / transitionDur));
+  const L = mixLayout(from, to, t);
+  const pop = Math.max(L.pop, cueProgress('pop', 0.7));
+  const leave = Math.max(L.aDim, cueProgress('leave', 0.8));
+  const click = cueProgress('click', 0.55);
+  let cam = L.cam;
+  if (scene.id === 'hook') cam = lerp(1, 1.06, expoOut(clamp01((time - scene.start - 12) / 1.2)));
+  if (scene.id === 'ui-demo') {
+    cam = lerp(1, 1.62, expoOut(click));
+    const tail = timeline.totalDuration - time;
+    if (tail < 1.15) cam = lerp(cam, 1.0, expoOut(1 - tail / 1.15));
+  }
+  return { L, time, pop, leave, click, cam, isCueTriggered };
+}
+
+function InverseStack({ L, pop, breath }) {
+  const cards = [
+    { cls: 'i1', idx: '01 先记', name: '登记「发消息」', note: 'effect', lift: 0 },
+    { cls: 'i2', idx: '02', name: '挂监听', note: 'effect', lift: 0 },
+    { cls: 'i3', idx: pop > 0.2 ? '03 LIFO' : '03 后记', name: '改一项配置', note: pop > 0.2 ? '先弹开' : 'inverse 在顶', lift: pop },
+  ];
+  return (
+    <div className="hero-stack" style={{
+      left: `${L.stackX - 22}%`,
+      top: `${L.stackY - 26}%`,
+      width: '44%',
+      height: '52%',
+      opacity: L.stackO,
+      transform: `scale(${L.stackS * breath})`,
+      transformOrigin: 'center center',
+      pointerEvents: 'none',
+    }}>
+      {cards.map((c) => (
+        <article key={c.cls} className={`inv ${c.cls}${c.lift > 0.15 ? ' focal' : ''}`} style={c.lift ? {
+          transform: `translate(${14 * c.lift}%, ${-32 * c.lift}%) rotate(${-9 * c.lift}deg)`,
+          boxShadow: `0 ${32 * c.lift}px ${56 * c.lift}px rgba(45,49,66,${0.16 * c.lift})`,
+        } : undefined}>
+          <span className="idx">{c.idx}</span>
+          <span className="name">{c.name}</span>
+          <span className="note">{c.note}</span>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function Plug({ who, title, meta, stamp, dim, x, y, s, o, large }) {
+  return (
+    <article className={`plug${large ? ' large' : ''}${dim > 0.5 ? ' dim' : ''}`} style={{
+      position: 'absolute',
+      left: `${x}%`,
+      top: `${y}%`,
+      width: large ? 420 : 360,
+      transform: `translate(-50%, -50%) scale(${s})`,
+      opacity: o,
+      pointerEvents: 'none',
+    }}>
+      <div className="who">{who}</div>
+      <div className="film-card-title">{title}</div>
+      <div className="meta">{meta}</div>
+      {stamp ? <span className="stamp">{stamp}</span> : null}
+    </article>
+  );
+}
+
+function WordChips({ show, triggered }) {
+  const words = [
+    { id: 'component', label: 'component', sub: '定义' },
+    { id: 'fiber', label: 'fiber', sub: '装上的那一次' },
+    { id: 'effect', label: 'effect+inverse', sub: '怎么拆' },
+    { id: 'coeffect', label: 'coeffect', sub: '只声明依赖' },
+  ];
+  return (
+    <div className="word-row" style={{ opacity: show }}>
+      {words.map((w, i) => {
+        const on = triggered(w.id);
+        return (
+          <div key={w.id} className={`word-chip${on ? ' on' : ''}`} style={{
+            transform: `translateY(${on ? 0 : 12}px)`,
+            opacity: on ? 1 : 0.28,
+            transition: 'none',
+          }}>{w.label}<small>{w.sub}</small></div>
+        );
+      })}
+    </div>
+  );
+}
+
+function PluginWindow({ L, leave, click, breath }) {
+  return (
+    <div className="window" style={{
+      opacity: L.winO,
+      transform: `scale(${0.96 + 0.04 * L.winO})`,
+      pointerEvents: 'none',
+    }}>
+      <div className="titlebar">
+        <span className="dot"></span><span className="dot"></span><span className="dot"></span>
+        <div className="wtitle">示意 · 插件列表</div>
+      </div>
+      <div className="warn">不是 dsh 已验证 / 示意</div>
+      <div className="rows">
+        <article className={`row${leave > 0.55 ? ' leave' : ''}`}>
+          <div className="id">A</div>
+          <div className="svc">发消息</div>
+          <div className="bind">{leave > 0.55 ? '已停供 · 仍占位' : 'provider · 对外供给'}</div>
+          <div className={`pill${leave > 0.55 ? '' : ' on'}`}>{leave > 0.55 ? 'L-Leave' : 'Active'}</div>
+          {click > 0.2 ? <span className="unload-chip">卸载 A</span> : null}
+        </article>
+        <article className="row">
+          <div className="id">B</div>
+          <div className="svc">指令处理</div>
+          <div className="bind">发消息 ← A</div>
+          <div className="pill on">{leave > 0.55 ? '仍依赖' : 'Active'}</div>
+        </article>
+      </div>
+      <div className="cursor" style={{
+        left: `${72 + click * 6}%`,
+        top: `${28 + (1 - click) * 8}%`,
+        opacity: L.winO,
+        transform: `scale(${breath})`,
+      }} />
+    </div>
+  );
+}
+
+function HeroStage() {
+  const { L, time, pop, leave, click, cam, isCueTriggered } = useHeroLayout();
+  const breath = 1 + Math.sin(time * 0.55) * 0.012;
+  const drift = Math.sin(time * 0.12) * 8;
+  const aDim = Math.max(L.aDim, leave);
+  return (
+    <div className="stage" style={{
+      transform: `scale(${cam * breath}) translate(${drift * 0.15}px, ${Math.cos(time * 0.09) * 4}px)`,
+      transformOrigin: '50% 46%',
+    }}>
+      <p className="film-eyebrow">{L.eyebrow}</p>
+      <h1 className="display">{L.display}</h1>
+      <hr className="lead-rule" />
+      {L.dek ? <p className="dek">{L.dek}</p> : null}
+
+      <WordChips show={L.words} triggered={isCueTriggered} />
+
+      <InverseStack L={L} pop={pop} breath={breath} />
+
+      <Plug
+        who="PLUGIN A · fiber"
+        title="发消息"
+        meta={aDim > 0.5 ? '还在。只是停止对外提供。' : 'Active · 正在供给'}
+        stamp={aDim > 0.5 ? 'L-Leave' : null}
+        dim={aDim}
+        x={L.aX} y={L.aY} s={L.aS} o={L.aO * (1 - L.winO)}
+        large={L.lock > 0.4}
+      />
+      {L.lock > 0.35 ? (
+        <div className="lock" style={{
+          position: 'absolute', left: '50%', top: '54%',
+          transform: 'translate(-50%, -50%)', opacity: L.lock * (1 - L.winO),
+        }}>
+          <div className="bar"></div>
+          不能<br />L-Unload
+        </div>
+      ) : (
+        <div className="pin" style={{
+          position: 'absolute',
+          left: `${(L.aX + L.bX) / 2}%`,
+          top: `${(L.aY + L.bY) / 2}%`,
+          transform: 'translate(-50%, -50%)',
+          opacity: Math.min(L.aO, L.bO) * (1 - L.winO) * (L.lock > 0.3 ? 0 : 1),
+          width: 160,
+        }}><span className="line"></span>coeffect<span className="line"></span></div>
+      )}
+      <Plug
+        who="PLUGIN B · fiber"
+        title={aDim > 0.5 ? '发消息 ← A' : '调用发消息'}
+        meta={aDim > 0.5 ? 'committed view 未改。对着谁跑，不是服务在不在。' : 'committed view 仍指着 A'}
+        stamp={aDim > 0.5 ? '仍依赖' : null}
+        dim={0}
+        x={L.bX} y={L.bY} s={L.bS} o={L.bO * (1 - L.winO)}
+        large={L.lock > 0.4}
+      />
+
+      <PluginWindow L={L} leave={aDim} click={click} breath={breath} />
+
+      {L.honest > 0.2 ? (
+        <p className="honest-line" style={{ opacity: L.honest }}>独立性是假设 · 案例 Koishi，不是 dsh · 不是自进化</p>
+      ) : null}
+
+      <div className="film-foot">
+        <div className="swatches" aria-hidden="true">
+          <span className="swatch paper"></span>
+          <span className="swatch ink"></span>
+          <span className="swatch accent"></span>
+        </div>
+        <p className="temper">气质：纸上演算。灰 ≠ 消失。¬relied 之后才真拆。</p>
+        <div className="case">
+          <img src="assets/koishi-logo.png" alt="" />
+          <span>论文案例 Koishi · 不是 dsh</span>
+        </div>
+      </div>
+      <div className="huashu-mark">Created by Huashu-Design</div>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <NarrationStage
+      timeline={window.TIMELINE}
+      audioSrc="_narration/voiceover.mp3"
+      width={1920}
+      height={1080}
+      background="#f6f3ec"
+      controls={true}
+    >
+      <HeroStage />
+      <Subtitles bottom={118} fontSize={32} color="#2d3142" haloColor="rgba(246,243,236,0.92)" karaoke karaokeColor="#eb6c36" />
+    </NarrationStage>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+
+  </script>
+</body>
+</html>
